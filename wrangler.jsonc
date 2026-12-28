@@ -1,0 +1,7 @@
+{
+  // Cloudflare: publica la carpeta tal cual, sin compilar nada
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "lavey-lv",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." }
+}

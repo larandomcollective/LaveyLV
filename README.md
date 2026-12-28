@@ -14,16 +14,14 @@ python3 servidor.py
 
 Después entra en http://127.0.0.1:8080. Abrir `index.html` con doble clic no funciona: el navegador bloquea los modelos 3D si no llegan desde un servidor.
 
-## Publicarla con Netlify
+## Publicarla con Cloudflare
 
-1. En Netlify, abre el proyecto y conéctalo a este repositorio (rama `main`).
-2. Deja vacío **Build command** y pon `.` en **Publish directory**.
+1. En Cloudflare, entra en **Workers & Pages → Create application → From Git repository** y elige este repositorio.
+2. Deja vacío el comando de compilación. El de publicación es `npx wrangler deploy`.
 
-Desde entonces, cada cambio que se suba a `main` se publica solo.
+`wrangler.jsonc` ya dice qué se publica y `.assetsignore` qué se queda fuera. Desde entonces, cada cambio que se suba a `main` se publica solo.
 
-Netlify, tal como está, solo sirve los archivos: la lista de espera de Merchandising no guarda los correos, abre un email ya escrito para que la persona lo envíe. Para guardarlos hace falta `servidor.py` en un alojamiento con Python, en el mismo dominio y detrás de HTTPS.
-
-El plan gratuito añade la insignia «Powered by Netlify» abajo a la derecha. El menú le deja sitio cuando aparece.
+La lista de espera de Merchandising todavía no guarda los correos ahí: abre un email ya escrito para que la persona lo envíe.
 
 ## Qué hay en cada archivo
 

@@ -1,0 +1,13 @@
+# lo que está en el repositorio pero no forma parte de la web
+.git
+.gitignore
+.nojekyll
+.assetsignore
+.wrangler
+node_modules
+wrangler.jsonc
+README.md
+servidor.py
+privado
+*.csv
+*.sqlite3*
