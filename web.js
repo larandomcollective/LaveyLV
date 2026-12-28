@@ -600,18 +600,8 @@ function nadar(t){const{o,f,m,X,Y,Z}=FISH;for(let i=0;i<f.length;i++){const q=f[
  Z.set(p[0]-r[0],(p[1]-r[1])*.7,p[2]-r[2]).normalize();X.set(0,1,0).cross(Z).normalize();Y.copy(Z).cross(X);m.makeBasis(X,Y,Z);m.scale(new T.Vector3(q.e,q.e,q.e));m.setPosition(p[0],p[1],p[2]);o.setMatrixAt(i,m)}o.instanceMatrix.needsUpdate=true}
 
 /* ───────── tortuga ───────── */
-// dibujo de celdas: a cada punto le tocan los dos centros más cercanos, que se buscan casilla a casilla (uno por uno tardaba segundos en un móvil)
-function voron(w,pts,paint){const[c,g]=cvs(w,w),d=g.createImageData(w,w),D=d.data,n=Math.max(1,Math.round(Math.sqrt(pts.length))),en=v=>Math.min(n-1,Math.max(0,v*n|0)),ce=Array.from({length:n*n},()=>[]);pts.forEach((p,i)=>ce[en(p[1])*n+en(p[0])].push(i));
- for(let y=0;y<w;y++)for(let x=0;x<w;x++){const px=x/w,py=y/w,cx=en(px),cy=en(py),fx=px*n-cx,fy=py*n-cy,bo=Math.min(fx,1-fx,fy,1-fy);let a=81,b=81,k=0;
-  for(let r=0;r<n;r++){if(r){const q=(r-1+bo)/n;if(q*q>=b)break}
-   for(let j=Math.max(0,cy-r);j<=Math.min(n-1,cy+r);j++)for(let i=cx-r,s=j===cy-r||j===cy+r?1:2*r;i<=cx+r;i+=s||1)if(i>=0&&i<n)for(const q of ce[j*n+i]){const u=px-pts[q][0],v=py-pts[q][1],e=u*u+v*v;if(e<a||e===a&&q<k){b=a;a=e;k=q}else if(e<b)b=e}}
-  a=Math.sqrt(a);const o=paint(Math.sqrt(b)-a,a,Math.atan2(py-pts[k][1],px-pts[k][0]),k,px,py),i=(y*w+x)*4;D[i]=o[0];D[i+1]=o[1];D[i+2]=o[2];D[i+3]=255}
- g.putImageData(d,0,0);const t=new T.CanvasTexture(c);t.anisotropy=8;t.colorSpace=T.SRGBColorSpace;return t}
-function tortuga(){const vis={value:0},pts=[];for(let i=0;i<6;i++)pts.push([.5,.10+i*.16]);for(let i=0;i<5;i++){pts.push([.245,.17+i*.165],[.755,.17+i*.165])}for(let i=0;i<26;i++){const a=i/26*6.283;pts.push([.5+Math.cos(a)*.46,.5+Math.sin(a)*.47])}
- const N2=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5;return s-Math.floor(s)};
- const cap=voron(tactil?256:512,pts,(e,a,an,k)=>{const r=.5+.5*Math.sin(an*(17+k%5)+k*3)*Math.min(1,a*14),l=Math.min(1,e/.022),v=(.55+.45*r)*(.75+.25*N2(k,3))*(.93+.07*N2(a*900|0,an*90|0));return l<.8?[34+l*30,27+l*20,14+l*8]:[118*v+52*r,78*v+36*r,34*v+8*r]});
- const sp=[];for(let y=0;y<17;y++)for(let x=0;x<17;x++)sp.push([(x+.5+rr(-.42,.42))/17,(y+.5+rr(-.42,.42))/17]);
- const piel=voron(tactil?192:384,sp,(e,a,an,k)=>{const l=ss(.004,.017,e),v=.8+.35*N2(k,7);return[mix(196,66*v,l),mix(184,62*v,l),mix(138,40*v,l)]});piel.wrapS=piel.wrapT=T.RepeatWrapping;
+// el dibujo del caparazón y el de la piel van ya hechos en dos imágenes: calcularlos aquí dejaba el móvil parado varios segundos
+async function tortuga(){const vis={value:0},[cap,piel]=await Promise.all([tex(ARCH['g/caparazon.webp'],1),tex(ARCH['g/piel.webp'],1,1)]);
  const mc=sea(new T.MeshPhongMaterial({map:cap,bumpMap:cap,bumpScale:2.2,shininess:34,specular:0x55604f}),vis),mp=sea(new T.MeshPhongMaterial({map:piel,bumpMap:piel,bumpScale:.8,shininess:20,specular:0x333a30}),vis),mv=sea(new T.MeshPhongMaterial({color:0xc9bd8c,shininess:8}),vis),mo=sea(new T.MeshPhongMaterial({color:0x050505,shininess:140,specular:0xffffff}),vis);
  const nada=0,g=new T.Group(),add=(q,m,p=g,x=0,y=0,z=0)=>{const o=new T.Mesh(q,m);o.position.set(x,y,z);p.add(o);return o};
  const caparazon=(top)=>{const q=new T.SphereGeometry(1,tactil?36:60,tactil?24:40),p=q.attributes.position,u=q.attributes.uv;for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const taper=1-.20*Math.max(0,-z)-.05*Math.max(0,z),rim=Math.pow(Math.max(0,1-Math.abs(y)),6)*.05;u.setXY(i,.5+x*.485,.5-z*.485);x*=(.39+rim)*taper;const rid=Math.exp(-Math.pow(x/.05,2))*.012;y=y>0?Math.pow(y,.86)*.185+rid*y:y*.075;p.setXYZ(i,x,y-.02*z*z*(top?1:0),z*(.50+rim))}q.computeVertexNormals();return q};
@@ -716,7 +706,7 @@ async function montar(){T=window.THREE_;_ce=new T.Euler();_cv=new T.Vector3();_c
  {const s=new T.Scene();const bx=(w,h,d,x,y,z,c,i)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);s.add(m)};bx(6,5,6,0,0,0,0xd8dcd8,.30);bx(1.1,.1,1.1,0,2.3,0,0xffffff,16);bx(.5,1.6,.1,2.2,.4,2.6,0xffffff,2.2);bx(6,.1,6,0,-2.4,0,0x9aa4a4,.2);scene.environment=new T.PMREMGenerator(ren).fromScene(s,.03).texture;
   const p=new T.Scene(),b2=(w,h,x,y,z,i,c=0xffffff)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);p.add(m)};p.background=new T.Color(.045,.052,.058);b2(5,2.2,0,4,1.5,5.5);b2(1.1,5,4,.6,2.6,4.2);b2(.7,5,-4,.4,2.2,3.2);b2(3,.8,.6,-.6,5,1.4);b2(2.4,1.1,0,-4,1,.7);b2(1,4,2,1,-4,1.6);G.plata=new T.PMREMGenerator(ren).fromScene(p,.012).texture}
  LUZ={h:new T.HemisphereLight(0xffffff,0x9a9a90,1),s:new T.SpotLight(0xffffff,9,0,1.15,1,1.7),f:new T.PointLight(0xff5a14,0,5,1.6),r:new T.PointLight(0xffffff,0,4,1.6)};LUZ.s.position.set(-.80,3.37,.51);LUZ.s.target.position.set(-.27,.51,-.63);LUZ.s.castShadow=true;LUZ.s.shadow.mapSize.setScalar(tactil?768:1024);LUZ.s.shadow.camera.near=.3;LUZ.s.shadow.camera.far=5;LUZ.s.shadow.bias=-.0012;LUZ.s.shadow.normalBias=.012;LUZ.s.shadow.radius=2.8;LUZ.f.position.set(0,.5,-.8);LUZ.r.position.set(.35,1.6,.75);scene.add(LUZ.h,LUZ.s,LUZ.s.target,LUZ.f,LUZ.r);
- G.field={value:surfaceFields()};G.bone={value:0};revelado();await Promise.all([celda(),figura('flota')]);ambiente();plumas();medusa(.115,.55,1.75,-.95,0,0);medusa(.075,-1.15,1.95,.35,.4,0);medusa(.095,.95,1.9,.9,.7,0);size();mk('montar compila');{const pc=ren.compileAsync(scene,cam);mk('montar sinc');await pc;mk('montar compilado')}}
+ G.field={value:surfaceFields()};G.bone={value:0};revelado();await Promise.all([celda(),figura('flota')]);ambiente();plumas();medusa(.115,.55,1.75,-.95,0,0);medusa(.075,-1.15,1.95,.35,.4,0);medusa(.095,.95,1.9,.9,.7,0);size();if(window.__cap)ren.compile(scene,cam);else await ren.compileAsync(scene,cam)}
 // Small remains revealed under the removed padding. All bone fragments share one draw call.
 function osario(){
  const group=G.restos=new T.Group();scene.add(group);group.visible=false;
@@ -973,7 +963,8 @@ function setas(){
     gl_FragColor=vec4(c*op,op*(.62*exp(-r*r*7.)+.22*h*fa));}`}));o.renderOrder=1;o.frustumCulled=false;g.add(o)}
 }
 
-const MM=window.__M=[],mk=k=>MM.push([k,Math.round(performance.now())]);async function resto(){mk('resto');await Promise.all([figura('hueso').then(()=>mk('hueso')),cadenas().then(()=>mk('cadenas')),peces().then(()=>mk('peces'))]);mk('t0');tortuga();mk('tortuga');osario();mk('osario');setas();mk('setas');medusa(.151,.29,1.452,.527,.2,1);medusa(.09,-.558,1.803,1.15,.6,1);medusa(.078,1.015,1.207,.85,.85,1)}
+const respiro=()=>new Promise(requestAnimationFrame);
+async function resto(){await Promise.all([figura('hueso'),cadenas(),peces(),tortuga()]);await respiro();osario();await respiro();setas();await respiro();medusa(.151,.29,1.452,.527,.2,1);medusa(.09,-.558,1.803,1.15,.6,1);medusa(.078,1.015,1.207,.85,.85,1)}
 let W=1,Hh=1,pr=Math.min(devicePixelRatio||1,tactil?1.2:1.5);const prMin=tactil?.7:.82;
 const size=()=>{W=innerWidth;Hh=innerHeight;if(!ren)return;ren.setPixelRatio(pr);ren.setSize(W,Hh,false);post.size(Math.round(W*pr),Math.round(Hh*pr));post.u.as.value=W/Hh;if(AIR)AIR.u.h.value=Hh*pr};
 const isMob=()=>W/Hh<=1||(W<=760&&Hh>510);
@@ -984,12 +975,12 @@ let preparando=false;
 async function llegar(){
  const ya=new Set(),mete=scene.add,nuevo=o=>{if(!ya.has(o)&&!o.isLight)o.layers.set(6)};scene.traverse(o=>ya.add(o));
  scene.add=function(...o){for(const q of o)q.traverse(nuevo);return mete.apply(this,o)};
- try{await resto()}finally{scene.add=mete;scene.traverse(nuevo);mk('compila');const pc=ren.compileAsync(scene,cam).catch(()=>0);mk('compila sinc');await pc;mk('compilado');scene.traverse(o=>{if(!ya.has(o)&&!o.isLight)o.layers.set(0)})}
+ try{await resto()}finally{scene.add=mete;scene.traverse(nuevo);await ren.compileAsync(scene,cam).catch(()=>0);scene.traverse(o=>{if(!ya.has(o)&&!o.isLight)o.layers.set(0)})}
 }
 async function preparar(){
  const c=cam.clone(),L=[],oculto=o=>{while(o&&o.visible)o=o.parent;return!!o},campo=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));c.layers.set(5);
  scene.traverse(o=>{if(o.isLight)o.layers.enable(5);else if((o.isMesh||o.isPoints||o.isLine)&&(oculto(o)||o.frustumCulled&&!campo.intersectsObject(o)))L.push(o)});
- preparando=true;mk('prepara '+L.length);
+ preparando=true;
  for(let i=0;i<L.length;){
   await new Promise(requestAnimationFrame);if(trip||document.hidden)continue;
   const fin=performance.now()+6,rt=post.rt,vp=rt.viewport.clone();rt.viewport.set(0,0,2,2);
@@ -998,7 +989,7 @@ async function preparar(){
    o.layers.disable(5);o.frustumCulled=fc;for(const q of ap)q.visible=false}while(i<L.length&&performance.now()<fin);
   rt.viewport.copy(vp);ren.shadowMap.needsUpdate=true
  }
- preparando=false;mk('preparado')
+ preparando=false
 }
 
 /* ───────── viajes por la historia ───────── */
@@ -1257,6 +1248,6 @@ addEventListener('hashchange',()=>go(pagina(location.hash.slice(1))||'inicio'));
 {const h=location.hash.slice(1);if(Object.prototype.hasOwnProperty.call(SC,pagina(h)))destino=pagina(h);
  try{await montar()}catch(e){console.warn('sin 3D',e);cur='inicio';ren=null;B.classList.add('fallback');entrar()}
  if(ren){B.classList.add('three');ready=true;cv.style.background='none';let last=performance.now(),sl=0,ct=0,cs=-1;if(tactil)ren.shadowMap.autoUpdate=false;
- const loop=n=>{if(document.hidden){requestAnimationFrame(loop);last=n;return}const g=n-last,dt=Math.min(.11,g/1000);last=n;if(g<400&&!preparando&&!(tactil&&trip)){sl+=g;if(++ct===45){if(sl/45>(tactil?21:26)){if(pr>prMin){pr=Math.max(prMin,pr*(tactil?.80:.87));size()}else if(ren.shadowMap.autoUpdate){ren.shadowMap.autoUpdate=false;AIR.o.geometry.setDrawRange(0,340)}}sl=ct=0}}const _a=performance.now();tick(dt,n/1000);if(!ren.shadowMap.autoUpdate&&(tactil?++cs%(trip?2:4)===0:trip||ct%3===0))ren.shadowMap.needsUpdate=true;const _b=performance.now();post.go();{const _c=performance.now();if(_c-_a>25)MM.push(['cuadro tick '+Math.round(_b-_a)+' dibuja '+Math.round(_c-_b),Math.round(_c)])}requestAnimationFrame(loop)};
+ const loop=n=>{if(document.hidden){requestAnimationFrame(loop);last=n;return}const g=n-last,dt=Math.min(.11,g/1000);last=n;if(g<400&&!preparando&&!(tactil&&trip)){sl+=g;if(++ct===45){if(sl/45>(tactil?21:26)){if(pr>prMin){pr=Math.max(prMin,pr*(tactil?.80:.87));size()}else if(ren.shadowMap.autoUpdate){ren.shadowMap.autoUpdate=false;AIR.o.geometry.setDrawRange(0,340)}}sl=ct=0}}tick(dt,n/1000);if(!ren.shadowMap.autoUpdate&&(tactil?++cs%(trip?2:4)===0:trip||ct%3===0))ren.shadowMap.needsUpdate=true;post.go();requestAnimationFrame(loop)};
  entrar();if(window.__cap)window.LV={go,tick,pinta:()=>post.go(),entrar,view,get st(){return{cur,pos,trip}},mira(a,b,c=0,d=0){uy=a;up=b;wx=c;wz=d}};else requestAnimationFrame(loop);
  if(window.__cap)await resto();else{await llegar().catch(e=>console.warn(e));await preparar().catch(e=>{preparando=false;console.warn(e)})}window.ALL=1}}
