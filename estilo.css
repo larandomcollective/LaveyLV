@@ -128,8 +128,8 @@ button{background:none;border:0;cursor:pointer}
 /* Edición de La Random Collective */
 .inicial{display:inline-block;height:.81em;width:auto;vertical-align:-.035em;margin-right:.04em;clip-path:polygon(0 0,100% 0,100% 33%,93% 45%,93% 100%,6% 100%,6% 85%,0 85%)}
 .temavideo{text-decoration:none;transition:color .16s}
-.ast{width:.78em;height:.78em;fill:var(--ac);vertical-align:.02em;margin-left:.42em}
-.leyenda .ast{width:1.15em;height:1.15em;vertical-align:-.16em;margin:0 .6em 0 0}
+.ast{width:.46em;height:.46em;fill:var(--ac);position:relative;top:-.52em;vertical-align:baseline;margin-left:.2em}
+.leyenda .ast{width:.6em;height:.6em;top:-.36em;margin:0 .35em 0 0}
 .temavideo:hover,.temavideo:focus-visible,.temavideo:active{color:var(--ac)}
 .leyenda{margin-top:10px;font-size:14px;color:#d3dddd}
 .gira small{display:block;font-size:.8em;margin:.3em 0 .5em}

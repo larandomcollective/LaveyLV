@@ -1,6 +1,6 @@
 # LaVey LV
 
-Web interactiva en 3D del rapero LaVey LV. Una celda acolchada e inundada que se transforma con cada sección: LaVey LV, Génesis 7:11, Videoclips, Redes sociales, Merchandising y Tour.
+Web interactiva en 3D del rapero LaVey LV. Una celda acolchada e inundada que se transforma con cada sección: LaVey LV, Génesis 7:11, Videoclips, Redes, Merch y Tour.
 
 Esta es la versión 8.
 
@@ -21,7 +21,7 @@ Después entra en http://127.0.0.1:8080. Abrir `index.html` con doble clic no fu
 
 `wrangler.jsonc` ya dice qué se publica y `.assetsignore` qué se queda fuera. Desde entonces, cada cambio que se suba a `main` se publica solo.
 
-La lista de espera de Merchandising guarda los correos en la base de datos `lavey-lv-espera` de esa cuenta de Cloudflare. Para verlos: **Storage & databases → D1 → lavey-lv-espera → tabla `espera`**.
+La lista de espera de Merch guarda los correos en la base de datos `lavey-lv-espera` de esa cuenta de Cloudflare. Para verlos: **Storage & databases → D1 → lavey-lv-espera → tabla `espera`**.
 
 ## Qué hay en cada archivo
 
