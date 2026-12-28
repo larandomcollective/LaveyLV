@@ -26,9 +26,9 @@ const out='target="_blank" rel="noopener"';
 // asterisco de brazos rectos y puntas cuadradas
 const AST='<svg class="ast" viewBox="-12 -12 24 24" aria-hidden="true"><path d="'+[0,60,120].map(a=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180),p=(x,y)=>(x*c-y*s).toFixed(2)+' '+(x*s+y*c).toFixed(2);return'M'+p(-2.9,-11.6)+'L'+p(2.9,-11.6)+'L'+p(2.9,11.6)+'L'+p(-2.9,11.6)+'Z'}).join('')+'"/></svg>';
 const PANEL={
- lavey:()=>`<h2 class="lg"><img data-f="x/logo_normal.webp" src="${ARCH['x/logo_normal.webp']}" alt="LaVey LV" width="1400" height="448"></h2><p class="big">Se inició en las batallas de gallos. Hoy su poesía se mueve entre el neo boom bap, el trap y el drill.</p><p>Su último disco es Génesis 7:11, producido por VendettaBeats_ y con videoclips de La Random Collective.</p><p>El 23 de enero de 2027 representa a Andorra en la final internacional de Batalla de Promesas, contra los finalistas del resto de países hispanohablantes.</p><div class="go album"><a href="${SPOTIFY}" ${out}>Escuchar en Spotify</a><a href="https://music.apple.com/es/artist/lavey-lv/1548086007" ${out}>Escuchar en Apple Music</a><a href="https://www.youtube.com/watch?v=u-tJ0BzctRc&amp;list=PLXqTglmaDngt-4khxcbyeV33vvLckRuzy" ${out}>Ver en YouTube</a></div>`,
+ lavey:()=>`<h2 class="lg"><img data-f="x/logo_normal.webp" src="${ARCH['x/logo_normal.webp']}" alt="LaVey LV" width="1400" height="448"></h2><div class="go album arriba"><a href="${SPOTIFY}" ${out}>Escuchar en Spotify</a><a href="https://music.apple.com/es/artist/lavey-lv/1548086007" ${out}>Escuchar en Apple Music</a><a href="https://www.youtube.com/watch?v=u-tJ0BzctRc&amp;list=PLXqTglmaDngt-4khxcbyeV33vvLckRuzy" ${out}>Ver en YouTube</a></div><p class="big">Se inició en las batallas de gallos. Hoy su poesía se mueve entre el neo boom bap, el trap y el drill.</p><p>Su último disco es Génesis 7:11, producido por VendettaBeats_ y con videoclips de La Random Collective.</p><p>El 23 de enero de 2027 representa a Andorra en la final internacional de Batalla de Promesas, contra los finalistas del resto de países hispanohablantes.</p>`,
  genesis:()=>`<h2 aria-label="Génesis 7:11">G<span class="ac">e</span>nesis 7:11</h2><p class="ver">«Aquel día fueron rotas todas las fuentes del grande abismo, y las cataratas de los cielos fueron abiertas.»</p><div class="disco"><img src="${ARCH['portada.jpg']}" alt="Portada de Génesis 7:11: un arca de madera navega sobre una ciudad inundada" width="720" height="720"><ol>${TEMAS.map((t,i)=>`<li><i>${i+1}</i>${VIDEOS[i]?`<a class="temavideo" href="https://www.youtube.com/watch?v=${VIDEOS[i]}" ${out} aria-label="${t} · Ver videoclip en YouTube">${t}${AST}</a>`:t}</li>`).join('')}</ol></div><div class="leyenda">${AST}Videoclip en YouTube</div><div class="go album"><a href="${DISCO}" ${out}>Escuchar en Spotify</a><a href="https://music.apple.com/es/album/g%C3%A9nesis-7-11/6827084408" ${out}>Escuchar en Apple Music</a><a href="https://www.youtube.com/watch?v=o1qSHrjM4Xc" data-v="8" ${out}>Verlo entero</a></div>`,
- videoclips:()=>`<h2 aria-label="Videoclips"><img class="inicial" src="data:image/png;base64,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" alt="V">ideoclips</h2><ul class="clips">${CLIPS.map(([f,t,id],i)=>`<li><a data-v="${i}" href="https://www.youtube.com/watch?v=${id}" ${out}><img src="${ARCH[`clips/${f}.jpg`]}" alt="" width="672" height="288">${t}</a></li>`).join('')}</ul>`,
+ videoclips:()=>`<h2 aria-label="Vídeos"><img class="inicial" src="data:image/png;base64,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" alt="V"><span class="ac"><i>i</i></span>deos</h2><ul class="clips">${CLIPS.map(([f,t,id],i)=>`<li><a data-v="${i}" href="https://www.youtube.com/watch?v=${id}" ${out}><img src="${ARCH[`clips/${f}.jpg`]}" alt="" width="672" height="288">${t}</a></li>`).join('')}</ul>`,
  tour:()=>`<h2>Tour</h2><ul class="gira">${FECHAS.map(([a,b,c])=>`<li><time datetime="2027-01-23">${a}</time><b>${b}<small>Las finales</small></b><span>${c}</span></li>`).join('')}</ul><p>Las próximas fechas se anuncian en Instagram.</p><p>Contratación: <a href="mailto:${MAIL}">${MAIL}</a></p><div class="go"><a href="${INSTA}" ${out}>Seguir en Instagram</a></div>`,
  merch:()=>MERCH.length?`<h2>Merch</h2><ul class="tienda">${MERCH.map(([f,n,p,u])=>`<li><a href="${u}" ${out}><img src="${f}" alt="">${n}<br>${p}</a></li>`).join('')}</ul>`
   :`<h2>Merch</h2><form id="espera" novalidate>
@@ -39,20 +39,22 @@ const PANEL={
  redes:()=>`<h2>Redes</h2><ul class="red">${REDES.map(([n,u,h,d])=>`<li><a href="${h}" ${out}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${n}<span>${u}</span></a></li>`).join('')}</ul>`};
 
 /* ═════════ ESCENAS, en el orden del videoclip ═════════
-   p = momento de la historia: 0 sentado · 1 flotando · 2 esqueleto · 3 sin acolchado, pentagrama · 4 cadenas · 5 fuego
+   p = momento de la historia: 0 sentado · 1 flotando · 2 esqueleto · 3 sin acolchado, pentagrama · 3,7 cadenas · 4 medusas y setas · 5 fuego
+   Cada página mira a la pared que queda a la derecha de la anterior: rincón, z−, x+ (puerta), z+, x− (fuego) y otra vez el rincón.
    c = dónde está la cámara [x,altura,z] · m = a dónde mira · v = campo de visión. En metros; la celda mide 3,4 × 3,4 × 2,8 */
 const SC={
  inicio:{p:1,c:[1.12,1.36,1.12],m:[-.42,1.06,-.42],v:69,logo:1},
  lavey:{nav:'LaVey LV',p:0,c:[.78,.98,.78],m:[-.50,.47,-.50],v:54},
  genesis:{nav:'Génesis 7:11',p:1,c:[.68,1.21,1.372],m:[-.36,1.045,-.32],v:66},
- videoclips:{nav:'Videoclips',p:2.96,c:[0,1.23,1.45],m:[0,1.099,-.52],v:66},
- redes:{nav:'Redes',p:4,c:[-.31,1.085,-1.10],m:[.12,1.26,1.63],v:64},
- merch:{nav:'Merch',p:3.68,c:[-1.22,1.14,.34],m:[1.52,1.09,-.20],v:71},
+ videoclips:{nav:'Vídeos',p:2.96,c:[0,1.23,1.45],m:[0,1.099,-.52],v:66},
+ redes:{nav:'Redes',p:3.68,c:[-1.10,1.085,.31],m:[1.63,1.26,-.12],v:64},
+ merch:{nav:'Merch',p:4,c:[-.34,1.14,-1.22],m:[.20,1.09,1.52],v:71},
  tour:{nav:'Tour',p:5,c:[1.13,1.12,.35],m:[-1.68,1.125,.08],v:60}};
 const ORDER=['lavey','genesis','videoclips','redes','merch','tour'],BPM=130,FASE=.42,VOLUMEN=.05; // VOLUMEN: de 0 a 1
 const $=s=>document.querySelector(s), B=document.body, clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), mix=(a,b,t)=>a+(b-a)*t, ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches, tactil=matchMedia('(pointer:coarse)').matches;
 $('#nav').innerHTML=ORDER.map(k=>`<button data-k="${k}" aria-pressed="false">${SC[k].nav}</button>`).join('');
+new ResizeObserver(()=>document.documentElement.style.setProperty('--nav',$('#nav').offsetHeight+'px')).observe($('#nav'));
 let seed=5;const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},rr=(a,b)=>a+(b-a)*R();
 
 /* ───────── motor ───────── */
@@ -186,20 +188,23 @@ const sea=(mat,vis,extra={})=>{mat.onBeforeCompile=s=>{Object.assign(s.uniforms,
  s.fragmentShader='varying vec3 on3;\n'+NOISE+SURFACE+AGUA_GLSL+(extra.fh||'')+s.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n if(uVis<.999&&'+(extra.k==='figsienta'||extra.k==='plataSienta'?'1.-':'')+'h1(floor(gl_FragCoord.xy)*.37+3.)>uVis)discard;\n'+(extra.f0||''))
   .replace('#include <color_fragment>','#include <color_fragment>\n'+(extra.fc||'')).replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+(extra.fn||'')).replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n'+(extra.fr||'')).replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n'+(extra.fe||''))
   .replace('#include <tonemapping_fragment>','gl_FragColor.rgb=mojado(gl_FragColor.rgb,inverseTransformDirection(normal,viewMatrix));')};mat.customProgramCacheKey=()=>(extra.k||'')+mat.type+(mat.userData.vs||'').toString().length;return mat};
-const RINCON=`float rin(vec3 p){vec3 d=vec3(1.7-abs(p.x),min(p.y,2.8-p.y),1.7-abs(p.z));return (1.-.42*exp(-d.x/.22))*(1.-.42*exp(-d.y/.22))*(1.-.42*exp(-d.z/.22));}
+// sombra en el suelo debajo de él: redonda si cuelga de pie; ancha como las piernas cruzadas, y más floja cuanto más alto, mientras sube sentado
+const BAJO_EL=`uniform float uLot;float bajoel(vec2 w){vec2 f=w-uFoco.xz;float o=exp(-dot(f,f)*9.);if(uLot>.001){float h=clamp((uFoco.y-.75)/.57,0.,1.);vec2 c=vec2(dot(f,vec2(.7071,-.7071)),dot(f,vec2(.7071))-.15*smoothstep(0.,.2,h));
+ o=mix(o,mix(1.,.97,smoothstep(.1,.75,h))*exp(-dot(c*c,mix(vec2(9.),vec2(4.4,9.5),smoothstep(0.,.28,h)))),uLot);}return o;}
+`,RINCON=`float rin(vec3 p){vec3 d=vec3(1.7-abs(p.x),min(p.y,2.8-p.y),1.7-abs(p.z));return (1.-.42*exp(-d.x/.22))*(1.-.42*exp(-d.y/.22))*(1.-.42*exp(-d.z/.22));}
 `;
 
 /* ───────── la celda: cojines cosidos uno a uno sobre hormigón tallado ───────── */
 async function celda(){const[j,cn,co,su,an,bn,ac,bc,sn,sc_,la,lv,mu,tc,tn]=await Promise.all([DATOS('x/cojin.json'),tex(ARCH['x/cojin_n.webp']),tex(ARCH['x/cojin_o.webp']),tex(ARCH['x/sucio.webp'],0,1),tex(ARCH['x/muro_a_n.webp']),tex(ARCH['x/muro_b_n.webp']),tex(ARCH['x/muro_a.webp'],1),tex(ARCH['x/muro_b.webp'],1),tex(ARCH['x/suelo_n.webp']),tex(ARCH['x/suelo.webp'],1),tex(ARCH['g/lavey.webp'],1),tex(ARCH['g/lv.webp'],1),tex(ARCH['g/muros.webp'],1),texR(ARCH['x/tour.webp'],1,tactil?1792:4096),texR(ARCH['x/tour_n.webp'],0,tactil?1536:4096)]);
- const g0=j.g,st=tactil?3:pr<1.2?2:1,g=(g0-1)/st+1,L=j.l;
+ const g0=j.g,st=tactil||pr<1.2?2:1,g=(g0-1)/st+1,L=j.l;
  const sit=[];// pared: [origen, eje u, normal, giro]
  const P=[[[-Q,-Q],[0,1],[1,0]],[[-Q,-Q],[1,0],[0,1]],[[Q,-Q],[0,1],[-1,0]],[[-Q,Q],[1,0],[0,-1]]];
- P.forEach(([o,u,n],w)=>{for(let c=0;c<10;c++)for(let r=0;r<8;r++){if(w===3&&(c===4||c===5)&&r===6)continue;const a=(c+.5)*.34;sit.push({p:[o[0]+u[0]*a,(r+.5)*.35,o[1]+u[1]*a],n:[n[0],0,n[1]],s:[1,.35/.34,1],w})}});
+ P.forEach(([o,u,n],w)=>{for(let c=0;c<5;c++)for(let r=0;r<4;r++){const rej=w===2&&c===2&&r===3,a=(c+.5)*.68;sit.push({p:[o[0]+u[0]*a,rej?2.625:(r+.5)*.70,o[1]+u[1]*a],n:[n[0],0,n[1]],s:[2,(rej?.35:.70)/.34,rej?.75:1.15],w})}}); // encima de la rejilla solo cabe medio
  for(let x=0;x<5;x++)for(let z=0;z<5;z++)sit.push({p:[-Q+(x+.5)*.68,0,-Q+(z+.5)*.68],n:[0,1,0],s:[2,2,.55],w:4});
  for(let x=0;x<5;x++)for(let z=0;z<5;z++)sit.push({p:[-Q+(x+.5)*.68,H,-Q+(z+.5)*.68],n:[0,-1,0],s:[2,2,1.15],w:5});
  const suc={value:0},mo={value:0};G.moho=mo;
- const mat=sea(new T.MeshStandardMaterial({color:0xe4dfd3,roughness:.78,normalMap:cn,normalScale:new T.Vector2(1,1),envMapIntensity:.55}),null,{k:'cojin',u:{co:{value:co},su:{value:su},uMo:mo,la:{value:la},lv:{value:lv},mu:{value:mu},uLo:G.logo,uPie:G.pies,uPisa:G.pisa},
-  fh:RINCON+'uniform sampler2D co,su,la,lv,mu;uniform float uMo,uLo;uniform vec4 uPie[2];uniform vec2 uPisa;varying float vq;\n',
+ const mat=sea(new T.MeshStandardMaterial({color:0xe4dfd3,roughness:.78,normalMap:cn,normalScale:new T.Vector2(1,1),envMapIntensity:.55}),null,{k:'cojin',u:{co:{value:co},su:{value:su},uMo:mo,la:{value:la},lv:{value:lv},mu:{value:mu},uLo:G.logo,uPie:G.pies,uPisa:G.pisa,uLot:G.lot},
+  fh:BAJO_EL+RINCON+'uniform sampler2D co,su,la,lv,mu;uniform float uMo,uLo;uniform vec4 uPie[2];uniform vec2 uPisa;varying float vq;\n',
   fc:`float pint=0.;vec3 a=abs(vNo);vec2 w=a.x>.5?vec2(wp3.z+3.7,wp3.y):a.z>.5?vec2(wp3.x+9.1,wp3.y):wp3.xz*1.1+4.;vec3 s=texture2D(su,w*.36).rgb,s2=texture2D(su,w*.83+.37).rgb;
     float o=texture2D(co,vNormalMapUv).r;
  vec2 uv=fract(vNormalMapUv*2.);
@@ -227,8 +232,8 @@ async function celda(){const[j,cn,co,su,an,bn,ac,bc,sn,sc_,la,lv,mu,tc,tn]=await
  diffuseColor.rgb*=mix(vec3(1.),vec3(.115,.143,.122),wet*clamp(.29*damp+.78*mould+.22*crackle*damp,0.,1.));
  if(vNo.y>.9){
   vec2 foot=wp3.xz-uFoco.xz;
-  float occ=exp(-dot(foot,foot)*9.);
-  float seated=1.-smoothstep(.758,1.083,uFoco.y);
+  float occ=bajoel(wp3.xz);
+  float seated=1.-smoothstep(.756,.93,uFoco.y);
   vec2 cul=vec2(dot(foot,vec2(.7071,-.7071)),dot(foot,vec2(.7071)));
   float contact=seated*max(.95*exp(-dot(cul*vec2(4.6,6.4),cul*vec2(4.6,6.4))),.55*exp(-dot((cul-vec2(0.,.26))*vec2(3.1,6.),(cul-vec2(0.,.26))*vec2(3.1,6.))));
   for(int i=0;i<2;i++){vec2 q=wp3.xz-uPie[i].xy;float al=dot(q,uPie[i].zw),la=dot(q,vec2(-uPie[i].w,uPie[i].z));contact=max(contact,uPisa[i]*max(.97*exp(-al*al*62.-la*la*190.),.50*exp(-al*al*24.-la*la*52.)));}
@@ -236,12 +241,13 @@ async function celda(){const[j,cn,co,su,an,bn,ac,bc,sn,sc_,la,lv,mu,tc,tn]=await
   diffuseColor.rgb*=1.-.94*occ;
  }
 if(uLo>.01){vec4 q=vec4(0.);if(vNo.x>.5&&vPo.x<0.){vec2 l=vec2((1.29-wp3.z)/2.74,1.-(2.62-wp3.y)/2.06);if(l.x>0.&&l.x<1.&&l.y>0.&&l.y<1.)q=texture2D(la,l);}else if(vNo.z>.5&&vPo.z<0.){vec2 l=vec2((wp3.x+1.015)/.965,1.-(2.075-wp3.y)/1.298);if(l.x>0.&&l.x<1.&&l.y>0.&&l.y<1.)q=texture2D(lv,l);}
-    // pared derecha: el smiley de La Random · pared de la rejilla: Xatafi Studios
+    // pared de la rejilla: el smiley de La Random · la de enfrente del rincón: Xatafi Studios
     else if(vNo.x<-.5&&vPo.x>0.){vec2 l=vec2((wp3.z+.54)/.87,1.-(1.96-wp3.y)/1.05);if(l.x>0.&&l.x<1.&&l.y>0.&&l.y<1.){q=texture2D(mu,vec2(.62276+l.x*.37724,l.y));q.r*=1.3;}}
     else if(vNo.z<-.5&&vPo.z>0.){vec2 l=vec2((.69-wp3.x)/1.38,1.-(1.92-wp3.y)/1.03);if(l.x>0.&&l.x<1.&&l.y>0.&&l.y<1.){q=texture2D(mu,vec2(l.x*.60976,l.y));pint=q.a*uLo;}}
     diffuseColor.rgb=mix(diffuseColor.rgb,q.rgb*(.88+.22*o+.12*wear.r),q.a*uLo*.94);}`,
   fr:`roughnessFactor=clamp(.77-.22*wet+.11*(wear.r-.5)+.11*crease,.32,.98);`,
-  fn:`normal=relief(normal,-vViewPosition,.00086*(fines.g-.5)+.00075*(wear.b-.6)-.00068*welt-.00056*stitch-.00072*wet*mould);`,
+  fn:`normal=relief(normal,-vViewPosition,.00086*(fines.g-.5)+.00075*(wear.b-.6)-.00068*welt-.00056*stitch-.00072*wet*mould);
+ if(vNo.y<-.9){vec3 nw=inverseTransformDirection(normal,viewMatrix),ld=normalize(vec3(-.80,3.37,.51)-wp3);float nd=dot(nw,ld);if(nd>-.02)normal=normalize((viewMatrix*vec4(nw-ld*(nd+.02),0.)).xyz);} // la lámpara queda por encima: no puede encender las costuras del techo`,
   fe:`if(uLo>.01){totalEmissiveRadiance+=diffuseColor.rgb*step(.5,diffuseColor.g-diffuseColor.b)*uLo*.46+diffuseColor.rgb*pint*.95;}`});
  mat.userData.vs=s=>'varying vec3 vNo,vPo;attribute vec4 qp;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvNo=qp.w>4.5?vec3(0.,-1.,0.):qp.w>3.5?vec3(0.,1.,0.):(qp.w<.5?vec3(1.,0.,0.):qp.w<1.5?vec3(0.,0.,1.):qp.w<2.5?vec3(-1.,0.,0.):vec3(0.,0.,-1.));vPo=qp.xyz;');
  const ob=mat.onBeforeCompile;mat.onBeforeCompile=s=>{ob(s);s.fragmentShader='varying vec3 vNo,vPo;\n'+s.fragmentShader.replace('varying float vq;','')};
@@ -253,9 +259,10 @@ if(uLo>.01){vec4 q=vec4(0.);if(vNo.x>.5&&vPo.x<0.){vec2 l=vec2((1.29-wp3.z)/2.74
   q.forEach((s,i)=>{const z=new T.Vector3(...s.n),y=s.w>=4?new T.Vector3(0,0,-1):new T.Vector3(0,1,0),x=y.clone().cross(z);s.q=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z));s.S=new T.Vector3(...s.s);s.P=new T.Vector3(...s.p);
    const d=s.w===5?.55+Math.hypot(s.p[0],s.p[2]+1.7)*.3:s.w===4?1.5+R()*.4:s.w===1?Math.hypot(s.p[0],s.p[1]-1.5):1.1+Math.hypot(s.p[2]+1.7,s.p[1]-1.4)*.35;s.d=clamp(d*.33+R()*.12,0,.62);s.ej=new T.Vector3(rr(-1,1),rr(-1,1),rr(-1,1)).normalize();s.gi=rr(2,5)*(R()<.5?-1:1);s.vx=new T.Vector3(s.n[0]*rr(.5,1.3)+rr(-.3,.3),s.w===5?rr(-1.1,-.4):s.w===4?rr(.2,.7):rr(-.15,.3),s.n[2]*rr(.5,1.3)+rr(-.3,.3))});
   scene.add(o);PADS.push({o,q,last:-1})}
- // botones
- {const b=new T.SphereGeometry(.0125,tactil?7:14,tactil?5:8),pos=[];P.forEach(([o,u,n],w)=>{for(let c=0;c<=10;c++)for(let r=1;r<8;r++){if(w===3&&c===5&&(r===6||r===7))continue;pos.push([o[0]+u[0]*c*.34+n[0]*.012,r*.35,o[1]+u[1]*c*.34+n[1]*.012])}});
-  const o=new T.InstancedMesh(b,sea(new T.MeshStandardMaterial({color:0xcfc8b8,roughness:.6}),G.vb={value:1},{k:'boton'}),pos.length),m=new T.Matrix4();pos.forEach((p,i)=>o.setMatrixAt(i,m.makeTranslation(...p)));o.frustumCulled=false;scene.add(o);for(let x=0;x<=5;x++)for(let z=0;z<=5;z++)if(x*z%5)0;G.botones=o}
+ // botones: uno en cada cruce, en las seis caras
+ {const b=new T.SphereGeometry(.0125,tactil?7:14,tactil?5:8),m=new T.Matrix4(),L=[];P.forEach(([o,u,n])=>{for(let c=0;c<=5;c++)for(let r=1;r<4;r++)L.push(m.clone().makeTranslation(o[0]+u[0]*c*.68+n[0]*.012,r*.70,o[1]+u[1]*c*.68+n[1]*.012))});
+  for(let x=1;x<5;x++)for(let z=1;z<5;z++)L.push(m.clone().makeScale(1,.5,1).setPosition(-Q+x*.68,.004,-Q+z*.68),m.clone().makeTranslation(-Q+x*.68,H-.012,-Q+z*.68));
+  const o=new T.InstancedMesh(b,sea(new T.MeshStandardMaterial({color:0xcfc8b8,roughness:.6}),G.vb={value:1},{k:'boton',u:{uLot:G.lot},fh:BAJO_EL,fc:'if(wp3.y<.06)diffuseColor.rgb*=1.-.94*bajoel(wp3.xz);',fn:'if(wp3.y>2.7){vec3 nw=inverseTransformDirection(normal,viewMatrix),ld=normalize(vec3(-.80,3.37,.51)-wp3);float nd=dot(nw,ld);if(nd>-.02)normal=normalize((viewMatrix*vec4(nw-ld*(nd+.02),0.)).xyz);}'}),L.length);L.forEach((q,i)=>o.setMatrixAt(i,q));o.frustumCulled=false;scene.add(o);G.botones=o}
  // hormigón
  const muro=(map,nm,a,k)=>sea(new T.MeshStandardMaterial({map,normalMap:nm,normalScale:new T.Vector2(1.0,1.0),roughness:.93,envMapIntensity:.4}),null,{k:'muro'+k,u:{uPe:G.brasa},fh:RINCON+`uniform float uPe;
   float sg(vec2 p,vec2 a,vec2 b){vec2 q=p-a,e=b-a;return length(q-e*clamp(dot(q,e)/dot(e,e),0.,1.));}
@@ -321,7 +328,7 @@ if(uLo>.01){vec4 q=vec4(0.);if(vNo.x>.5&&vPo.x<0.){vec2 l=vec2((1.29-wp3.z)/2.74
  const te=sea(new T.MeshStandardMaterial({color:0xcfcac0,roughness:.95,bumpMap:su,bumpScale:.6}),null,{k:'techo',u:{uMo:mo,su:{value:su}},fh:RINCON+'uniform float uMo;uniform sampler2D su;\n',fc:'{vec3 s=texture2D(su,wp3.xz*.3).rgb;diffuseColor.rgb*=rin(wp3)*mix(vec3(1.),vec3(.7,.6,.42),s.r*.35);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.03),s.g*uMo*.9);}'});mk(te,3.4,3.4,0,H,0,0,Math.PI/2);
  const hi=sea(new T.MeshStandardMaterial({color:0x8d928f,metalness:.7,roughness:.42}),null,{k:'hierro'});G.hierro=hi;const ad=(g,m,p,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o};
  // puerta de la celda: chapa remachada, mirilla con barrotes y trampilla
- const d=new T.Group();d.position.set(0,0,Q-.012);d.rotation.y=Math.PI;scene.add(d);G.puerta=d;d.visible=false;const re=new T.Group();re.position.set(0,2.283,Q);re.rotation.y=Math.PI;scene.add(re);const ch=sea(new T.MeshStandardMaterial({color:0x6d7672,metalness:.55,roughness:.6,normalMap:sn,normalScale:new T.Vector2(.5,.5)}),null,{k:'chapa',u:{su:{value:su}},fh:RINCON+'uniform sampler2D su;\n',fc:'{vec3 s=texture2D(su,wp3.xy*.55).rgb;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.055,.02),clamp(s.g*.9+s.b*.35*s.r,0.,.85));diffuseColor.rgb*=.55+.45*smoothstep(0.,.25,wp3.y);}'});
+ const d=new T.Group();d.position.set(Q-.012,0,0);d.rotation.y=-Math.PI/2;scene.add(d);G.puerta=d;d.visible=false;const re=new T.Group();re.position.set(Q,2.283,0);re.rotation.y=-Math.PI/2;scene.add(re);const ch=sea(new T.MeshStandardMaterial({color:0x6d7672,metalness:.55,roughness:.6,normalMap:sn,normalScale:new T.Vector2(.5,.5)}),null,{k:'chapa',u:{su:{value:su}},fh:RINCON+'uniform sampler2D su;\n',fc:'{vec3 s=texture2D(su,wp3.zy*.55).rgb;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.055,.02),clamp(s.g*.9+s.b*.35*s.r,0.,.85));diffuseColor.rgb*=.55+.45*smoothstep(0.,.25,wp3.y);}'});
  ad(new T.BoxGeometry(.64,2.02,.05),ch,d,0,1.02,.01);for(const s of[-1,1])ad(new T.BoxGeometry(.05,2.12,.09),hi,d,s*.345,1.06,.02);ad(new T.BoxGeometry(.74,.05,.09),hi,d,0,2.085,.02);
  for(const y of[.16,1.02,1.88])ad(new T.BoxGeometry(.60,.05,.014),hi,d,0,y,.040);const rm=new T.SphereGeometry(.0105,10,8);for(const y of[.16,1.02,1.88])for(let i=0;i<7;i++)ad(rm,hi,d,-.27+i*.09,y,.050);
  // rejilla: marco de hierro hundido entre los cojines, con barrotes y malla
@@ -420,7 +427,26 @@ async function figura(k,mh){const[j,tl,,cara]=await Promise.all([DATOS(`m/${k}.j
  const gi=new Float32Array(j.nv);for(let i=0;i<j.nv;i++)gi[i]=p[i*4+3]/65535;g.setAttribute('giro',new T.BufferAttribute(gi,1));
  if(k==='hueso')suspension(v);g.setAttribute('position',new T.BufferAttribute(v,3));const n4=dec64(j.n,Int8Array);g.setAttribute('normal',new T.InterleavedBufferAttribute(new T.InterleavedBuffer(n4,4),3,0,true));const tp=new Float32Array(j.nv);for(let i=0;i<j.nv;i++)tp[i]=n4[i*4+3];g.setAttribute('tipo',new T.BufferAttribute(tp,1));g.setAttribute('col4',new T.BufferAttribute(dec64(j.c,Uint8Array),4,true));g.setIndex(new T.BufferAttribute(dec64(li.i,li.w===4?Uint32Array:Uint16Array),1));
  const hu=k==='hueso';
- const DEF=`uniform vec3 uNod;attribute float tipo,giro;uniform float uJaw,uShoulder,uAire;
+ const pq={value:Array.from({length:6},()=>new T.Vector4(0,0,0,1))},pj={value:[-1,1].flatMap(s=>[new T.Vector3(.129*s,.552,.013),new T.Vector3(.139*s,.16,-.033)])},pas={value:0},arco={value:0};
+ // la espalda se dobla hacia atrás entre la cintura y los hombros
+ const ARCO=`uniform float uArco;
+ vec3 arco(vec3 p){float k=uArco/.385,t=clamp(p.y-1.085,0.,.385);if(p.y<1.085||k<1e-4)return p;float a=k*t,s=sin(a),c=cos(a),r=p.y-1.085-t,z=p.z-.03;return vec3(p.x,1.085+s/k+r*c+z*s,.03-(1.-c)/k-r*s+z*c);}
+`,PIERNAS=`attribute float pierna;uniform vec4 uPQ[6];uniform vec3 uPJ[4];uniform float uPas;
+ vec3 qr(vec4 q,vec3 v){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
+ vec4 qs(vec4 a,vec4 b,float t){float d=dot(a,b);if(d<0.){b=-b;d=-d;}if(d>.9995)return normalize(mix(a,b,t));float h=acos(d);return (sin((1.-t)*h)*a+sin(t*h)*b)/sin(h);}
+ vec4 giraP(vec3 p){int k=pierna<0.?0:3;
+  if(p.y>.70)return qs(vec4(0.,0.,0.,1.),uPQ[k],(1.-smoothstep(.747,1.022,p.y))*mix(smoothstep(.005,.122,abs(p.x)),1.,1.-smoothstep(.75,.882,p.y)));
+  if(p.y>.286)return qs(uPQ[k],uPQ[k+1],1.-smoothstep(.438,.667,p.y));
+  return qs(uPQ[k+1],uPQ[k+2],tipo>2.5?1.-smoothstep(.135,.222,p.y):.34*(1.-smoothstep(.185,.27,p.y)));}
+ vec3 lleva(vec3 p){vec4 q=giraP(p);float s=pierna<0.?-1.:1.;int k=pierna<0.?0:2;
+  if(p.y>.70){vec3 H=vec3(.1*s,.953,.003),r=qr(q,p-H)+H;
+   // sentado, la tela de la culera llega al suelo
+   float a=uPas*(1.-smoothstep(-.065,.036,p.z))*(1.-smoothstep(.88,1.024,p.y))*smoothstep(.67,.835,p.y);r.y-=.054*a;r.z-=.046*a;
+   float c=uPas*(1.-smoothstep(.004,.046,p.z))*smoothstep(-.165,-.10,p.z)*(1.-smoothstep(.018,.070,abs(p.x)))*(1.-smoothstep(.950,1.012,p.y))*smoothstep(.790,.850,p.y);r.y=mix(r.y,.771,c);return r;}
+  if(p.y>.286)return qr(q,p-vec3(.129*s,.552,.013))+uPJ[k];
+  return qr(q,p-vec3(.139*s,.16,-.033))+uPJ[k+1];}
+`;
+ const DEF=(hu?'':ARCO)+`uniform vec3 uNod;attribute float tipo,giro;uniform float uJaw,uShoulder,uAire;${hu?'':PIERNAS}
  mat3 dorsal(float y){
    float a=uShoulder*smoothstep(.84,1.15,y);
    float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);
@@ -429,7 +455,7 @@ async function figura(k,mh){const[j,tl,,cara]=await Promise.all([DATOS(`m/${k}.j
  mat3 bite(){return pitchBone(${hu?'((tipo>1.5&&tipo<2.5)||(tipo>3.5&&tipo<4.5))?uJaw:0.':'0.'});}
  mat3 cab(vec3 p){float kc=${hu?'(tipo>4.5?(.07+.145*(tipo-5.)):(tipo>.5?1.:0.))':`mix(smoothstep(${(j.cuello[1]-.130).toFixed(4)},${(j.cuello[1]-.030).toFixed(4)},p.y)*(1.-smoothstep(.085,.175,abs(p.x))),1.,giro)`},ca=cos(uNod.x*kc),sa=sin(uNod.x*kc),tw=${hu?'(tipo>4.5?sin(uNod.y)*kc:uNod.y*kc)':'uNod.y*giro'},cb=cos(tw),sb=sin(tw),cc=cos(uNod.z*kc),sc=sin(uNod.z*kc);return mat3(cb,0.,-sb,0.,1.,0.,sb,0.,cb)*mat3(1.,0.,0.,0.,ca,sa,0.,-sa,ca)*mat3(cc,sc,0.,-sc,cc,0.,0.,0.,1.);}
  float soplo(vec3 p){vec3 e=p-vec3(${(j.boca||[0,0,9]).map(x=>x.toFixed(4))});return tipo>4.5?exp(-dot(e,e)/.00130)*uAire:0.;}
- vec3 cuerpo(vec3 p){${hu?'':'p.z+=soplo(p);'}vec3 pv=vec3(${j.cuello.map(x=>x.toFixed(4))});${hu?'if(tipo>4.5)pv=vec3(0.,1.604+.0177*(tipo-5.),-.011+.009*sin(.48*(tipo-5.)));':''}vec3 tmj=vec3(0.,1.753,.009);p=cab(p)*(bite()*(p-tmj)+tmj-pv)+pv;return dorsal(p.y)*p;}\n`;
+ vec3 cuerpo(vec3 p){${hu?'':'if(pierna!=0.)return lleva(p);p.z+=soplo(p);'}vec3 pv=vec3(${j.cuello.map(x=>x.toFixed(4))});${hu?'if(tipo>4.5)pv=vec3(0.,1.604+.0177*(tipo-5.),-.011+.009*sin(.48*(tipo-5.)));':''}vec3 tmj=vec3(0.,1.753,.009);p=cab(p)*(bite()*(p-tmj)+tmj-pv)+pv;return ${hu?'dorsal(p.y)*p':'arco(dorsal(p.y)*p)'};}\n`;
  const torso={value:0},jaw={value:.001},aire={value:0},dis={value:0},no={value:new T.Vector3()},vis={value:1};
  const m=sea(new T.MeshStandardMaterial({color:0xffffff,roughness:hu?.62:.88,envMapIntensity:.8}),vis,{k:'fig'+k,dis,u:{tl:{value:tl},cara:{value:cara||null}},fh:'uniform mat3 normalMatrix;uniform sampler2D tl'+(hu?'':',cara')+';varying vec4 vC;varying float vT;\n',
   f0:`float dq=ns(op3.xy*17.+op3.z*9.)*.6+ns(op3.xy*46.+op3.z*30.)*.4,dk=${hu?'op3.y*.0+dq':'(1.85-op3.y)*.38+dq*.32'},db=dk-uDis*1.12;if(uDis>.0005&&db<0.)discard;`,
@@ -439,14 +465,17 @@ async function figura(k,mh){const[j,tl,,cara]=await Promise.all([DATOS(`m/${k}.j
   fn:hu?`normal=relief(normal,-vViewPosition,(.00024*detail.b+.00086*patina.r+.00045*mineral-.00027*pitting)*(1.-.8*enamel)-.00092*fissure);`:`normal=relief(normal,-vViewPosition,.00019*weave+.00080*grain+.00084*(detail.r-.5));
  if(vT<3.5){vec3 b=abs(on3);b=b*b*b;b/=(b.x+b.y+b.z);float e=vT>1.5&&vT<2.5?1.35:1.;vec3 q=op3*3.1*e;vec2 x=texture2D(tl,q.zy).xy-.5,y=texture2D(tl,q.xz).xy-.5,z=texture2D(tl,q.xy).xy-.5;normal=normalize(normal+1e-5+normalMatrix*(b.x*vec3(0.,x.y,x.x)+b.y*vec3(y.x,0.,y.y)+b.z*vec3(z.x,z.y,0.))*1.28);}`,
   fe:'if(uDis>.0005)totalEmissiveRadiance+=vec3(.55,.95,1.)*smoothstep(.035,.0,db)*1.6;'});
- m.userData.vs=s=>{s.uniforms.uNod=no;s.uniforms.uJaw=jaw;s.uniforms.uShoulder=torso;s.uniforms.uAire=aire;return DEF+'attribute vec4 col4;varying vec4 vC;varying float vT;uniform float uT;\n'+s.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\n'+(hu?'':'{float so=soplo(position);vec3 e=position-vec3('+(j.boca||[0,0,9]).map(x=>x.toFixed(4))+');objectNormal=normalize(objectNormal+vec3(e.xy*2.*so/.00130*objectNormal.z,0.));}')+'objectNormal=dorsal(position.y)*cab(position)*bite()*objectNormal;')
+ m.userData.vs=s=>{s.uniforms.uNod=no;s.uniforms.uJaw=jaw;s.uniforms.uShoulder=torso;s.uniforms.uAire=aire;if(!hu)Object.assign(s.uniforms,{uPQ:pq,uPJ:pj,uPas:pas,uArco:arco});return DEF+'attribute vec4 col4;varying vec4 vC;varying float vT;uniform float uT;\n'+s.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\n'+(hu?'':'{float so=soplo(position);vec3 e=position-vec3('+(j.boca||[0,0,9]).map(x=>x.toFixed(4))+');objectNormal=normalize(objectNormal+vec3(e.xy*2.*so/.00130*objectNormal.z,0.));}')+(hu?'objectNormal=dorsal(position.y)*cab(position)*bite()*objectNormal;':'if(pierna!=0.)objectNormal=qr(giraP(position),objectNormal);else{objectNormal=dorsal(position.y)*cab(position)*bite()*objectNormal;float aa=uArco*clamp((position.y-1.085)/.385,0.,1.),ca=cos(aa),sa=sin(aa);objectNormal=vec3(objectNormal.x,objectNormal.y*ca+objectNormal.z*sa,objectNormal.z*ca-objectNormal.y*sa);}'))
   .replace('#include <begin_vertex>','#include <begin_vertex>\nvC=col4;vT='+(hu?'tipo':'(tipo>4.5?2.:tipo)')+';transformed=cuerpo(position);'+(hu?'':'if(tipo<1.5&&uT>0.)transformed+=objectNormal*sin(position.y*21.+position.x*13.+uT*1.7)*.0016;'))};
- const md=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking});md.onBeforeCompile=s=>{s.uniforms.uNod=no;s.uniforms.uJaw=jaw;s.uniforms.uShoulder=torso;s.uniforms.uAire=aire;s.uniforms.uDis=dis;s.vertexShader=DEF+'varying vec3 op3;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nop3=position;transformed=cuerpo(position);')};md.customProgramCacheKey=()=>'sombra'+k;
+ const md=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking});md.onBeforeCompile=s=>{s.uniforms.uNod=no;s.uniforms.uJaw=jaw;s.uniforms.uShoulder=torso;s.uniforms.uAire=aire;s.uniforms.uDis=dis;if(!hu)Object.assign(s.uniforms,{uPQ:pq,uPJ:pj,uPas:pas,uArco:arco});s.vertexShader=DEF+'varying vec3 op3;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nop3=position;transformed=cuerpo(position);')};md.customProgramCacheKey=()=>'sombra'+k;
  const o=new T.Mesh(g,m);o.castShadow=o.receiveShadow=true;o.frustumCulled=false;o.customDepthMaterial=md;const gr=new T.Group();gr.add(o);
  // cadenas del cuerpo: una estrella por delante, equis por la espalda
  const cm=sea(new T.MeshStandardMaterial({color:0xc7cad0,metalness:.79,roughness:.34,normalMap:OX.n,normalScale:new T.Vector2(.58,.58),envMap:G.plata,envMapIntensity:1}),vis,{k:'plata',fc:`vec3 pat=texture2D(fields,vNormalMapUv*.7).rgb;
  float rust=smoothstep(.536,.663,pat.r*.8+.2*pat.b);diffuseColor.rgb*=mix(vec3(.88,.91,.92),vec3(.50,.145,.045),rust)*(.64+.59*pat.b);`,fr:`roughnessFactor=.26+.4*rust+.16*pat.r;`}),q=LINK(.0031,30,10),nE=j.cadu?j.cadu.m[0].length/10:0,c=new T.InstancedMesh(q,cm,j.cad.length+nE),M=new T.Matrix4(),X=new T.Vector3(),D=new T.Vector3(),N=new T.Vector3(),Es=new T.Vector3();G.cm=(G.cm||[]).concat(cm);
  j.cad.forEach((e,i)=>{D.set(e[3],e[4],e[5]);N.set(e[6],e[7],e[8]);X.copy(D).cross(N);const a=e[9]===1?N.clone():X.clone(),z=e[9]===1?X.clone().negate():N.clone();M.makeBasis(a,D,z);M.scale(Es.set(e[10],e[11],e[10]));M.setPosition(e[0],e[1],e[2]);c.setMatrixAt(i,M);});c.castShadow=true;c.frustumCulled=false;gr.add(c);
+ if(!hu){const PV='vec4 mvPosition=vec4(transformed,1.);\n#ifdef USE_INSTANCING\n mvPosition=instanceMatrix*mvPosition;\n#endif\n mvPosition.xyz=arco(mvPosition.xyz);mvPosition=modelViewMatrix*mvPosition;gl_Position=projectionMatrix*mvPosition;\n';
+  cm.userData.vs=s=>{s.uniforms.uArco=arco;return ARCO+s.vertexShader.replace('#include <project_vertex>',PV).replace('wp3=(modelMatrix*w).xyz','wp3=(modelMatrix*vec4(arco(w.xyz),1.)).xyz')};
+  const mc=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking});mc.onBeforeCompile=s=>{s.uniforms.uArco=arco;s.vertexShader=ARCO+s.vertexShader.replace('#include <project_vertex>',PV)};mc.customProgramCacheKey=()=>'sombracadena';c.customDepthMaterial=mc}
  // La de la entrepierna sale tensada para cada postura y se queda pegada a la tela al sentarse y al levantarse;
  // las del cuello acompañan a la capucha cuando inclina la cabeza.
  const pone=(i,x,y,z,dx,dy,dz,nx,ny,nz,ex,ey)=>{D.set(dx,dy,dz).normalize();N.set(nx,ny,nz);N.addScaledVector(D,-N.dot(D)).normalize();X.copy(D).cross(N);M.makeBasis(X,D,N);M.scale(Es.set(ex,ey,ex));M.setPosition(x,y,z);c.setMatrixAt(i,M)};
@@ -454,12 +483,12 @@ async function figura(k,mh){const[j,tl,,cara]=await Promise.all([DATOS(`m/${k}.j
   for(let e=0;e<nE;e++){for(let k=0;k<10;k++)w[k]=mix(a[e*10+k],b[e*10+k],f);pone(j.cad.length+e,w[0],w[1],w[2],w[3],w[4],w[5],w[6],w[7],w[8],1.04,w[9])}c.instanceMatrix.needsUpdate=true};
  const pv=new T.Vector3(...j.cuello),cuel=[];if(!hu)j.cad.forEach((e,i)=>{const k=ss(j.cuello[1]-.130,j.cuello[1]-.030,e[1])*(1-ss(.085,.175,Math.abs(e[0])));if(k>.002){const m=new T.Matrix4();c.getMatrixAt(i,m);cuel.push([i,k,m])}});
  const E1=new T.Euler(0,0,0,'XYZ'),mR=new T.Matrix4(),mT=new T.Matrix4(),collar=()=>{for(const[i,k,m]of cuel){E1.set(no.value.x*k,0,no.value.z*k);mR.makeRotationFromEuler(E1);mT.makeTranslation(-pv.x,-pv.y,-pv.z);mR.multiply(mT);mT.makeTranslation(pv.x,pv.y,pv.z).multiply(mR).multiply(m);c.setMatrixAt(i,mT)}if(cuel.length)c.instanceMatrix.needsUpdate=true};
- gr.visible=false;gr.scale.set(.94,1,.98);scene.add(gr);HOM[k]={gr,o,c,dis,no,jaw,torso,aire,vis,j,entre,collar};if(hu)HOM[k].linen=shroud(HOM[k]);return HOM[k]}
+ gr.visible=false;gr.scale.set(.94,1,.98);scene.add(gr);HOM[k]={gr,o,c,dis,no,jaw,torso,aire,vis,j,entre,collar,pq,pj,pas,arco};if(hu)HOM[k].linen=shroud(HOM[k]);return HOM[k]}
 
-/* Un solo cuerpo para toda la toma. Sentado con los tobillos cruzados y los dedos hacia
-   afuera; echa el peso adelante, planta los pies, se levanta con las piernas cruzadas
-   y solo al final las descruza y flota. Cadera, rodilla y tobillo se resuelven con los
-   pies clavados en el suelo real del acolchado. */
+/* ───────── levitación ─────────
+   Él no hace nada: algo lo coge del pecho y se lo lleva. La cabeza cae hacia atrás, la espalda se arquea y el cuerpo sube tal como
+   estaba, sentado y con las piernas cruzadas. Ya en el aire, las piernas se sueltan por su propio peso y quedan colgando.
+   Los pies no se apoyan nunca: la altura de la cadera sale del punto más bajo del cuerpo en cada momento. */
 function curva(us,ps){ // Hermite monótona: pasa por cada clave sin rebasarla
  const n=us.length,D=ps[0].length,m=ps.map(()=>new Float64Array(D));
  for(let c=0;c<D;c++){const s=[];for(let i=0;i<n-1;i++)s.push((ps[i+1][c]-ps[i][c])/(us[i+1]-us[i]));
@@ -467,94 +496,61 @@ function curva(us,ps){ // Hermite monótona: pasa por cada clave sin rebasarla
  return u=>{let i=0;while(i<n-2&&u>us[i+1])i++;const h=us[i+1]-us[i],t=clamp((u-us[i])/h,0,1),t2=t*t,t3=t2*t,o=[];
   for(let c=0;c<D;c++)o.push((2*t3-3*t2+1)*ps[i][c]+(t3-2*t2+t)*h*m[i][c]+(3*t2-2*t3)*ps[i+1][c]+(t3-t2)*h*m[i+1][c]);return o}
 }
-function sueloAcolchado(){ // altura de la losa cosida en un punto de la celda
- const losa={},c=v=>clamp(Math.floor((v+Q)/.68),0,4);for(const{o,q}of PADS)for(const s of q)if(s.w===4)losa[c(s.p[0])+','+c(s.p[2])]=o.geometry.attributes.position;
- return(x,z)=>{const i=c(x),k=c(z),a=losa[i+','+k],g=Math.round(Math.sqrt(a.count)),L=-2*a.getX(0),
-  u=clamp((x+Q-(i+.5)*.68)/2/L+.5,0,1)*(g-1),w=clamp((z+Q-(k+.5)*.68)/2/L+.5,0,1)*(g-1),p=Math.min(g-2,u|0),r=Math.min(g-2,w|0),f=u-p,e=w-r,y=(r,p)=>a.getZ(r*g+p);
-  return .55*mix(mix(y(r,p),y(r,p+1),f),mix(y(r+1,p),y(r+1,p+1),f),e)}
-}
-const POSTURA={ // u, altura de la cadera, avance, inclinación del torso
- cadera:[[0,.216,0,3],[.08,.219,.012,15],[.20,.330,.105,27],[.34,.575,.190,23],[.48,.785,.238,11],[.62,.872,.252,2]],
- // u, tobillo x, tobillo z, dedos hacia afuera (grados), pie recostado (grados), punta caída, rodilla xyz
- cerca:[[0,-.085,.440,46,36,2,.90,.18,.40],[.09,-.090,.425,43,24,1,.84,.28,.46],[.19,-.092,.395,37,0,0,.72,.34,.60],[.34,-.092,.385,33,0,0,.52,.14,.84],[.48,-.090,.380,30,0,0,.28,0,.96],[.62,-.088,.378,28,0,0,.18,0,.98]],
- lejos:[[0,.112,.330,50,38,2,.90,.20,.38],[.09,.112,.312,46,27,1,.84,.28,.44],[.19,.108,.245,40,4,0,.78,.32,.52],[.34,.102,.205,35,0,0,.64,.12,.76],[.48,.098,.195,32,0,0,.56,0,.83],[.62,.096,.190,30,0,0,.50,0,.86]]};
-function articulacion(h){
- const V=T.Vector3,Q4=T.Quaternion,geo=h.o.geometry,attr=geo.attributes,sc=h.gr.scale;
- const orig=attr.position.array.slice(),verts=attr.position.array,ix=[],baseNormals=new Float32Array(orig.length);
- for(let i=0;i<attr.tipo.count;i++){
-  if(attr.tipo.getX(i)===1||attr.tipo.getX(i)===3)ix.push(i);
-  baseNormals[3*i]=attr.normal.getX(i);baseNormals[3*i+1]=attr.normal.getY(i);baseNormals[3*i+2]=attr.normal.getZ(i)
- }
- geo.setAttribute('normal',new T.BufferAttribute(baseNormals.slice(),3));
- const eje=(x,y,z)=>new V(x,y,z),unit=a=>a.clone().normalize(),zero=new Q4(),suelo=sueloAcolchado();
- const frame=(x,y,z)=>new Q4().setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z));
- const legFrame=(dir,axis)=>{const y=unit(dir).negate(),z=axis.clone().cross(y).normalize();return frame(y.clone().cross(z),y,z)};
- const pieFrame=(d,n)=>{const y=unit(n),z=d.clone().addScaledVector(y,-d.dot(y)).normalize();return frame(y.clone().cross(z),y,z)};
- const cadera=curva(POSTURA.cadera.map(k=>k[0]),POSTURA.cadera.map(k=>k.slice(1))),O=new V(-.6,0,-.6),ex=eje(Math.SQRT1_2,0,-Math.SQRT1_2),ez=eje(Math.SQRT1_2,0,Math.SQRT1_2),arr=eje(0,1,0);
- const Hc=eje(0,.953,.003);
- function pierna(s){
-  const R=(x,y,z)=>eje(x*s,y,z),H=R(.100,.953,.003),K=R(.129,.552,.013),A=R(.139,.16,-.033),L1=K.distanceTo(H),L2=A.distanceTo(K);
-  const u0=K.clone().sub(H),l0=A.clone().sub(K),x0=unit(u0.clone().cross(l0)),ref1=legFrame(u0,x0).invert(),ref2=legFrame(l0,x0).invert();
-  const near=s>0,ref3=(near?pieFrame(eje(-.003,-.511,.860),eje(.027,.859,.511)):pieFrame(eje(-.021,-.586,.810),eje(-.027,.810,.585))).invert();
-  const claves=near?POSTURA.cerca:POSTURA.lejos,cv=curva(claves.map(k=>k[0]),claves.map(k=>k.slice(1)));
-  const HA=A.clone().sub(H),polo0=u0.clone().addScaledVector(HA,-u0.dot(HA)/HA.lengthSq()).normalize();
-  const planta=[];for(const i of ix)if(attr.tipo.getX(i)===3&&(orig[3*i]>0)===near&&orig[3*i+1]<.13)planta.push(eje(orig[3*i],orig[3*i+1],orig[3*i+2]).sub(A));
-  const p=new V();
-  // C = cadera en la escena (x a su izquierda, y arriba, z adelante); W = giro del torso
-  return(u,C,W,Wi)=>{
-   const k=cv(Math.min(u,.62)),g=RAD,lado=-s,a=k[2]*g,ro=k[3]*g,pt=k[4]*g;
-   const az=eje(lado*Math.sin(a),0,Math.cos(a)),fr=eje(-lado*Math.cos(a),0,Math.sin(a)); // hacia los dedos, hacia quien mira
-   const n=arr.clone().multiplyScalar(Math.cos(ro)).addScaledVector(fr,Math.sin(ro)),d=az.clone().multiplyScalar(Math.cos(pt)).addScaledVector(arr,-Math.sin(pt));
-   const suelta=near?ss(.60,.95,u):ss(.64,.98,u),q3s=pieFrame(d,n).multiply(ref3); // giro del pie en la escena
-   const At=eje(k[0],0,k[1]);
-   if(suelta<1){let y=-9;for(const v of planta){p.copy(v).applyQuaternion(q3s);const X=At.x+p.x*sc.x,Z=At.z+p.z*sc.z;y=Math.max(y,suelo(O.x+ex.x*X+ez.x*Z,O.z+ex.z*X+ez.z*Z)-p.y)}At.y=y-mix(.011,.004,ss(.05,.20,u))}
-   // a coordenadas de la malla
-   const Am=At.sub(C).applyQuaternion(Wi);Am.x/=sc.x;Am.z/=sc.z;Am.add(Hc);
-   const q3=Wi.clone().multiply(q3s).slerp(zero,suelta);
-   if(suelta>0){Am.lerp(A,suelta);const b=Math.sin(Math.PI*suelta);Am.z+=b*(near?.085:-.050);Am.y+=b*(near?.060:.012)}
-   const po=eje(s*k[5],k[6],k[7]).applyQuaternion(Wi).lerp(polo0,ss(.55,.97,u));
-   const D=Am.clone().sub(H);let l=D.length();const mx=L1+L2-.0006;if(l>mx){D.multiplyScalar(mx/l);l=mx}
-   D.divideScalar(l);const a1=(L1*L1-L2*L2+l*l)/(2*l),alt=Math.sqrt(Math.max(0,L1*L1-a1*a1));po.addScaledVector(D,-po.dot(D)).normalize();
-   const knee=H.clone().addScaledVector(D,a1).addScaledVector(po,alt),ankle=H.clone().addScaledVector(D,l);
-   const du=knee.clone().sub(H),dl=ankle.clone().sub(knee),bend=unit(du.clone().cross(dl)).lerp(x0,ss(.70,.99,u)).normalize();
-   return{H,K,A,knee,ankle,q1:legFrame(du,bend).multiply(ref1),q2:legFrame(dl,bend).multiply(ref2),q3}
-  }
- }
- const left=pierna(-1),right=pierna(1),p=new V(),q=new Q4(),n=new V(),tp=attr.tipo.array;
+const claves=t=>curva(t.map(k=>k[0]),t.map(k=>k.slice(1)));
+const LEVITA={
+ T:3.5, // segundos que dura el gesto: marca la inercia con la que se balancean las piernas
+ // momento · lo que ha subido la cadera (m) · avance (m) · torso (°, − hacia atrás) · ladeo (°) · vuelta sobre sí mismo (°) · arco de la espalda (°) · cabeza (°, − hacia atrás) · cabeza ladeada (°) · mirada (1 = te sigue)
+ cuerpo:[[0,0,0,3,0,0,0,0,0,1],[.035,0,0,2,0,0,4,-16,3,.5],[.07,.003,0,-3,1,0,12,-38,6,.05],[.11,.010,0,-5,1.6,.5,14,-41,7,0], // se agarrota y la cabeza le cae hacia atrás
+  [.15,.13,.01,-9,2.6,3,17,-36,5,0],[.19,.175,.02,-9,2.2,5,15,-40,6,0],[.235,.190,.03,-8.5,1.2,6,15,-43,5,0], // primer tirón: queda suspendido, temblando, todavía sentado
+  [.33,.50,.06,-14,-1,12,20,-47,2,0],[.40,.66,.09,-14,-2.6,17,20,-45,-1,0],[.48,.735,.13,-12,-2.4,17,18,-41,-3,0], // el tirón de verdad: sube entero, sin deshacer la postura, y gira como colgado de un hilo
+  [.58,.875,.18,-9.5,-1.8,10,14,-32,-5,0],[.68,.98,.22,-5,-.6,0,9,-20,-5,.03],[.77,1.005,.24,-1.5,.5,-4.5,5,-4,-3,.15],[.87,.985,.252,0,.5,-2.5,1,8,1,.5],[1,.937,.25456,0,0,0,0,0,0,1]], // arriba se le aflojan las piernas, lo suelta un poco y vuelve a mirarte
+ // cada pierna, en ejes de la celda (x a su izquierda, y arriba, z hacia delante): momento · hacia dónde cae el muslo · hacia dónde cae la tibia · punta del pie caída (°)
+ piernas:[
+  {q:[[.69713,.41553,-.22024,-.54115],[-.08675,.07538,.61947,.77656],[-.1615,.30474,.38528,.85593]],rot:108.28, // la que cruza por detrás
+   k:[[.12,0],[.24,-.42,-.12,.90,.925,-.36,-.12,8],[.46,-.42,-.31,.85,.88,-.455,-.17,14],[.53,-.42,-.50,.757,.833,-.537,-.144,16],[.61,-.40,-.62,.67,.74,-.66,-.20,20],[.69,-.30,-.83,.46,.42,-.85,-.34,24],[.78,-.17,-.93,.32,.05,-.95,-.29,24],[.89,-.09,-.995,-.02,-.02,-.985,-.17,18]]},
+  {q:[[.6989,-.43005,.2051,-.53342],[-.20293,.02069,-.58831,.78249],[-.14239,-.28733,-.35022,.88006]],rot:92.93, // la que cruza por delante
+   k:[[.12,0],[.23,.455,-.11,.885,-.905,-.37,.24,8],[.44,.46,-.30,.835,-.87,-.445,.245,14],[.51,.46,-.48,.747,-.85,-.495,.17,16],[.575,.42,-.60,.68,-.72,-.66,.24,18],[.645,.31,-.80,.52,-.30,-.92,.24,22],[.735,.17,-.95,.28,.0,-.98,-.14,24],[.86,.08,-.99,.10,.03,-.965,-.26,18]]}]
+};
+function levitacion(h){
+ const V=T.Vector3,Q4=T.Quaternion,geo=h.o.geometry,at=geo.attributes,RD=Math.PI/180,N=240,orig=at.position.array,tp=at.tipo.array;
+ const v3=(x,y,z)=>new V(x,y,z),X=v3(1,0,0),giraE=(e,a)=>new Q4().setFromAxisAngle(e,a),I=new Q4();
  // de qué pierna es cada punto: por la malla, no por el signo de x (la tela suelta cruza el centro)
- const lado=new Int8Array(tp.length),pa=new Int32Array(tp.length),raiz=i=>{while(pa[i]!==i)i=pa[i]=pa[pa[i]];return i},baja=i=>(tp[i]===1||tp[i]===3)&&orig[3*i+1]<.862,I3=geo.index.array;
- for(let i=0;i<pa.length;i++)pa[i]=i;for(let k=0;k<I3.length;k+=3){const a=I3[k],b=I3[k+1],c=I3[k+2];if(baja(a)&&baja(b)&&baja(c)){pa[raiz(a)]=raiz(b);pa[raiz(b)]=raiz(c)}}
- {const sx=new Float64Array(tp.length);for(const i of ix)if(baja(i))sx[raiz(i)]+=orig[3*i];for(const i of ix)lado[i]=(baja(i)?sx[raiz(i)]:orig[3*i])<0?-1:1}
- let last=-1;const R={y:0,av:0,inc:0,u:0};
- return u=>{
-  if(last===u)return R;last=u;
-  const c=cadera(Math.min(u,.62));R.u=u;R.y=c[0];R.av=u>.62?mix(c[1],.25456,ss(.62,.95,u)):c[1];R.inc=c[2]*(1-ss(.60,.85,u))*RAD;
-  if(u>.62)R.y=mix(c[0],1.153,ss(.60,1,u));
-  const W=new Q4().setFromAxisAngle(eje(1,0,0),R.inc),Wi=W.clone().invert(),C=eje(0,R.y,R.av);
-  const a=left(u,C,W,Wi),b=right(u,C,W,Wi),norm=attr.normal.array;R.piernas=[a,b];
-  for(let c=0;c<ix.length;c++){
-   const i=ix[c],j=3*i,pie=tp[i]===3;
-   p.fromArray(orig,j);const {x,y,z}=p,r=lado[i]<0?a:b;
-   if(y>.70){
-    const w=ss(1.022,.747,y)*mix(ss(.005,.122,Math.abs(x)),1,ss(.882,.75,y));
-    q.slerpQuaternions(zero,r.q1,w);
-    p.sub(r.H).applyQuaternion(q).add(r.H);
-    const seat=(1-ss(.10,.40,u))*ss(.036,-.065,z)*ss(1.024,.88,y)*ss(.67,.835,y);
-    p.y-=.054*seat;p.z-=.046*seat;
-    // sentado, la culera llega al suelo también por el centro
-    if(u<.34){const c=(1-ss(.10,.34,u))*ss(.046,.004,z)*ss(-.165,-.10,z)*ss(.070,.018,Math.abs(x))*ss(1.012,.950,y)*ss(.790,.850,y);if(c>0)p.y=mix(p.y,.771,c)}
-   }else if(y>.286){
-    q.slerpQuaternions(r.q1,r.q2,ss(.667,.438,y));
-    p.sub(r.K).applyQuaternion(q).add(r.knee)
-   }else{
-    q.slerpQuaternions(r.q2,r.q3,pie?ss(.222,.135,y):.34*ss(.27,.185,y));
-    p.sub(r.A).applyQuaternion(q).add(r.ankle);
-   }
-   p.toArray(verts,j);
-   n.fromArray(baseNormals,j).applyQuaternion(q).toArray(norm,j)
-  }
-  attr.position.needsUpdate=attr.normal.needsUpdate=true;return R
- }
+ {const n=tp.length,pa=new Int32Array(n),raiz=i=>{while(pa[i]!==i)i=pa[i]=pa[pa[i]];return i},pie=i=>tp[i]===1||tp[i]===3,baja=i=>pie(i)&&orig[3*i+1]<.862,ix=geo.index.array,sx=new Float64Array(n),la=new Float32Array(n);
+  for(let i=0;i<n;i++)pa[i]=i;for(let k=0;k<ix.length;k+=3){const a=ix[k],b=ix[k+1],c=ix[k+2];if(baja(a)&&baja(b)&&baja(c)){pa[raiz(a)]=raiz(b);pa[raiz(b)]=raiz(c)}}
+  for(let i=0;i<n;i++)if(baja(i))sx[raiz(i)]+=orig[3*i];for(let i=0;i<n;i++)if(pie(i))la[i]=(baja(i)?sx[raiz(i)]:orig[3*i])<0?-1:1;geo.setAttribute('pierna',new T.BufferAttribute(la,1))}
+ const marco=(dir,eje)=>{const y=dir.clone().normalize().negate(),z=eje.clone().cross(y).normalize(),x=y.clone().cross(z);return new Q4().setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z))};
+ const W0=giraE(X,3*RD),dt=LEVITA.T/N;
+ const pata=(s,d)=>{
+  const R=(x,y,z)=>v3(x*s,y,z),H=R(.100,.953,.003),K=R(.129,.552,.013),A=R(.139,.16,-.033),u0=K.clone().sub(H),l0=A.clone().sub(K),x0=u0.clone().cross(l0).normalize(),r1=marco(u0,x0).invert(),f0=u0.angleTo(l0);
+  const [s1,s2,s3]=d.q.map(q=>new Q4(...q).normalize()),pie0=s2.clone().invert().multiply(s3);if(pie0.w<0)pie0.set(-pie0.x,-pie0.y,-pie0.z,-pie0.w);
+  // claves → muslo (giro), rodilla (ángulo) y pie
+  let ant=W0.clone().multiply(s1);const L=[[0,...ant.toArray(),d.rot*RD,0,0]];
+  for(const k of d.k){if(k.length<4){L.push([k[0],...L[0].slice(1)]);continue}
+   const a=v3(k[1],k[2],k[3]).normalize(),b=v3(k[4],k[5],k[6]).normalize(),q=marco(a,a.clone().cross(b).normalize()).multiply(r1);if(q.dot(ant)<0)q.set(-q.x,-q.y,-q.z,-q.w);ant=q;L.push([k[0],...q.toArray(),a.angleTo(b)-f0,k[7]*RD,1])}
+  {const q=I.clone();if(q.dot(ant)<0)q.set(0,0,0,-1);L.push([.97,...q.toArray(),0,0,1],[1,...q.toArray(),0,0,1])}
+  const f=claves(L),q=W0.clone().multiply(s1),w=v3(0,0,0),e=v3(0,0,0),o=[],qt=new Q4(),dq=new Q4();let ro=d.rot*RD,vr=0,pu=0,vp=0,so=0;
+  // el cuerpo tira y las piernas siguen con retraso: tres muelles amortiguados (cadera, rodilla, tobillo)
+  for(let i=0;i<=N;i++){const u=i/N,c=f(u),fin=ss(.84,1,u);
+   qt.set(c[0],c[1],c[2],c[3]).normalize();
+   if(i){dq.copy(qt).multiply(q.clone().invert());if(dq.w<0)dq.set(-dq.x,-dq.y,-dq.z,-dq.w);const an=2*Math.acos(clamp(dq.w,-1,1)),sn=Math.sqrt(Math.max(1e-12,1-dq.w*dq.w));e.set(dq.x,dq.y,dq.z).multiplyScalar(an/sn);
+    w.addScaledVector(e,100*dt).multiplyScalar(1/(1+2*.58*10*dt));q.premultiply(giraE(w.clone().normalize(),w.length()*dt)).normalize();
+    vr=(vr+(c[4]-ro)*72*dt)/(1+2*.46*8.5*dt);ro+=vr*dt;vp=(vp+(c[5]-pu)*56*dt)/(1+2*.50*7.5*dt);pu+=vp*dt;so+=(c[6]-so)*(1-Math.exp(-dt*7))}
+   o.push({q:q.clone().slerp(I,fin),ro:ro*(1-fin),pu:pu*(1-fin),so:mix(so,1,fin)})}
+  const q1=new Q4(),q2=new Q4(),q3=new Q4(),rod=v3(0,0,0),tob=v3(0,0,0),t1=new Q4();
+  return{H,q1,q2,q3,rod,tob, // coloca la pierna en el momento u (ejes de la celda); vr y vp, el balanceo del agua
+   pon(u,br=0,bp=0){const x=clamp(u,0,1)*N,i=Math.min(N-1,x|0),k=x-i,a=o[i],b=o[i+1];q1.slerpQuaternions(a.q,b.q,k);q2.copy(q1).multiply(t1.setFromAxisAngle(x0,mix(a.ro,b.ro,k)+br));
+    q3.copy(q2).multiply(t1.slerpQuaternions(pie0,I,mix(a.so,b.so,k))).multiply(t1.setFromAxisAngle(X,mix(a.pu,b.pu,k)+bp));rod.copy(u0).applyQuaternion(q1).add(H);tob.copy(l0).applyQuaternion(q2).add(rod)}}
+ };
+ const Pz=[pata(-1,LEVITA.piernas[0]),pata(1,LEVITA.piernas[1])],cu=claves(LEVITA.cuerpo),p=v3(0,0,0),W=new Q4(),Wi=new Q4(),E=new T.Euler(0,0,0,'YXZ');
+ const est={u:0,y:0,av:0,inc:0,la:0,vuelta:0,arco:0,cab:0,cabz:0,mira:1,piernas:Pz};
+ return(u,br=0,bp=0)=>{
+  const c=cu(clamp(u,0,1));est.u=u;est.y=.216+c[0];est.inc=c[2]*RD;est.la=c[3]*RD;est.vuelta=c[4]*RD;est.arco=c[5]*RD;est.cab=c[6]*RD;est.cabz=c[7]*RD;est.mira=c[8];
+  est.av=c[1]+.42*Math.max(0,Math.sin(-est.inc)); // cuelga del pecho: la cadera queda adelantada
+  // de los ejes de la celda a los de la malla, que va inclinada
+  Wi.copy(W.setFromEuler(E.set(est.inc,0,est.la))).invert();const A=h.pq.value,J=h.pj.value;
+  Pz.forEach((z,k)=>{z.pon(u,k?br:-br*.8,k?bp:bp*.7);for(const[j,q]of[z.q1,z.q2,z.q3].entries()){W.copy(Wi).multiply(q);A[k*3+j].set(W.x,W.y,W.z,W.w)}
+   p.copy(z.rod).sub(z.H).applyQuaternion(Wi).add(z.H);J[k*2].copy(p);p.copy(z.tob).sub(z.rod).applyQuaternion(Wi);J[k*2+1].copy(J[k*2]).add(p)});
+  h.pas.value=1-ss(.10,.28,u);h.arco.value=est.arco;return est}
 }
 
 /* ───────── cadenas que cruzan la celda ───────── */
@@ -563,10 +559,10 @@ const FUEGO_ABAJO=`if(uPe>.001){vec3 nW=inverseTransformDirection(normal,viewMat
  totalEmissiveRadiance+=uPe*(diffuseColor.rgb+.10)*vec3(1.,.31,.055)*(ab*ab*.92+.02)*lla*exp(-max(0.,wp3.y-.35)*.95);}`;
 async function cadenas(){await oxido();const vis={value:1},m=sea(new T.MeshStandardMaterial({map:OX.m,normalMap:OX.n,normalScale:new T.Vector2(.92,.92),metalness:.57,roughness:.34,color:0xffffff,envMapIntensity:1.64,envMap:G.plata}),vis,{k:'cadg',u:{uPe:G.brasa},fh:'uniform float uPe;\n',fe:FUEGO_ABAJO,fc:`vec3 baseOx=diffuseColor.rgb;float ferrous=smoothstep(.07,.19,baseOx.r-baseOx.b*1.22);
  float value=dot(baseOx,vec3(.27,.63,.1));diffuseColor.rgb=mix(vec3(1.06,.94,.91)*(.31+value*2.02),vec3(.49,.145,.052)*(.33+value*1.96),ferrous);`,fr:`roughnessFactor=.255+.43*ferrous+.11*(1.-value);` });
- const L=[[[-1.72,.10,-.15],[1.05,2.85,-1.45],.05,3.3,0],[[-1.72,.78,-.35],[1.72,1.62,-.55],.16,3.5,.22],[[1.72,.35,-1.25],[-1.72,2.35,-1.35],.10,2.6,.34],[[1.72,2.5,.5],[-1.72,.55,1.35],.20,3.0,.42],[[-1.2,2.85,1.3],[1.72,.2,.75],.12,2.7,.5],[[-1.45,2.85,-.7],[-1.72,-.05,-1.05],.0,2.4,.3]];
- // en Tour se recogen y vuelven a cruzar de izquierda a derecha, por delante del fuego y sin tapar lo escrito en la pared
- const LT=[[[.36,1.139,1.72],[.62,.886,-1.72],.12,3.5,.06],[[.30,2.73,1.72],[.56,.61,-1.72],.05,3.3,0],[[1.72,.35,-1.25],[-1.72,2.35,-1.35],.10,2.6,.30],[[-.32,.49,1.72],[-.10,1.08,-1.72],.10,3.0,.20],[[-1.25,.44,1.72],[-1.35,.98,-1.72],.08,2.4,.36],[[-1.42,2.85,-1.50],[-1.55,-.05,-1.56],.0,2.4,.42]];
- const lista=L=>{const Ls=[];L.forEach(([a,b,sag,e,re],k)=>{const A=new T.Vector3(...a),Bv=new T.Vector3(...b),n=Math.floor(A.distanceTo(Bv)/(.0265*e));for(let i=0;i<=n;i++)Ls.push({A,Bv,sag,e,re,s:i/n,i,k})});return Ls},Ls=lista(L),Lt=lista(LT),nm=Math.max(Ls.length,Lt.length);
+ const L=[[[-.15,.1,1.72],[-1.45,2.85,-1.05],.05,3.3,0],[[-.35,.78,1.72],[-.55,1.62,-1.72],.16,3.5,.22],[[-1.25,.35,-1.72],[-1.35,2.35,1.72],.1,2.6,.34],[[.5,2.5,-1.72],[1.35,.55,1.72],.2,3,.42],[[1.3,2.85,1.2],[.75,.2,-1.72],.12,2.7,.5],[[-.7,2.85,1.45],[-1.05,-.05,1.72],0,2.4,.3]];
+ // en Tour se recogen y vuelven a cruzar de izquierda a derecha, por delante del fuego y sin tapar lo escrito en la pared; una baja del techo al suelo por la derecha
+ const LT=[[[.36,1.139,1.72],[.62,.886,-1.72],.12,3.5,.06],[[.30,2.73,1.72],[.56,.61,-1.72],.05,3.3,0],[[1.72,.35,-1.25],[-1.72,2.35,-1.35],.10,2.6,.30],[[-1,2.85,-.288],[0,-.05,-1.579],.05,3.0,.20],[[-1.25,.44,1.72],[-1.35,.98,-1.72],.08,2.4,.36],[[-1.42,2.85,-1.50],[-1.55,-.05,-1.56],.0,2.4,.42]];
+ const lista=(L,ref)=>{const Ls=[];L.forEach(([a,b,sag,e,re],k)=>{const A=new T.Vector3(...a),Bv=new T.Vector3(...b),n=Math.floor(A.distanceTo(Bv)/(.0265*e));for(let i=0;i<=n;i++)Ls.push({A,Bv,sag,e,re,s:i/n,i,k})});Ls.ref=ref;return Ls},Ls=lista(L,[1,0,0]),Lt=lista(LT,[0,0,1]),nm=Math.max(Ls.length,Lt.length);
  const o=new T.InstancedMesh(LINK(.0039,34,12),m,nm);o.castShadow=o.receiveShadow=true;o.frustumCulled=false;scene.add(o);argolla();CAD={o,Ls,Lt,vis,m:new T.Matrix4(),d:new T.Vector3(),p:new T.Vector3(),q:new T.Vector3(),X:new T.Vector3(),Z:new T.Vector3()}}
 /* la argolla oxidada de la pared, con su trozo de cadena */
 function argolla(){const m=sea(new T.MeshStandardMaterial({map:OX.m,normalMap:OX.n,metalness:.42,roughness:.62,color:0xa98a78,envMapIntensity:.80,envMap:G.plata}),null,{k:'argolla',u:{uPe:G.brasa},fh:'uniform float uPe;\n',fe:FUEGO_ABAJO,fc:`vec3 bo=diffuseColor.rgb,ro=texture2D(fields,op3.xy*9.+op3.z*5.).rgb;float ox=smoothstep(.30,.62,ro.r*.6+ro.b*.4);diffuseColor.rgb=mix(bo*vec3(.60,.57,.55),vec3(.30,.105,.040)*(.45+1.1*ro.g),ox*.86);`,fr:'roughnessFactor=mix(.46,.92,ox);'});
@@ -578,7 +574,7 @@ function argolla(){const m=sea(new T.MeshStandardMaterial({map:OX.m,normalMap:OX
  const col=new T.Group();col.position.set(0,-.0938,0);aro.add(col);const e=2.15,L=LINK(.0041,30,10),es=[];for(let i=0;i<5;i++){const o=ad(L,col,0,-.0112*e-.0052*e+.010-i*.0265*e,0);o.scale.setScalar(e);o.rotation.y=i%2?0:Math.PI/2;es.push(o)}
  g.visible=false;scene.add(g);G.argolla={g,aro,col,es}}
 function colgar(t,k,tour){const{o,m,d,p,q,X,Z}=CAD,Ls=tour?CAD.Lt:CAD.Ls;o.count=Ls.length;Ls.forEach((l,j)=>{const e=clamp((k-l.re)/.42,0,1),f=ez3(e),P=(s,v)=>{v.copy(l.A).lerp(l.Bv,s);const b=4*s*(1-s);v.y-=l.sag*b;v.x+=Math.sin(t*.26+l.k*2+s*2)*.007*b;v.z+=Math.cos(t*.21+l.k+s*1.6)*.008*b;v.y+=Math.sin(t*.32+l.k*1.7)*.009*b;return v};
- const s=l.s*f;P(s,p);P(Math.min(1,s+.012),q);d.copy(q).sub(p);if(d.lengthSq()<1e-9)d.copy(l.Bv).sub(l.A);d.normalize();X.set(0,0,1).cross(d);if(X.lengthSq()<.01)X.set(1,0,0);X.normalize();Z.copy(X).cross(d);if(l.i%2){const a=X.clone();X.copy(Z);Z.copy(a).negate()}m.makeBasis(X,d,Z);m.scale(q.setScalar(e<=0?1e-5:l.e*Math.min(1,e/.07)));m.setPosition(p);o.setMatrixAt(j,m)});o.instanceMatrix.needsUpdate=true}
+ const s=l.s*f;P(s,p);P(Math.min(1,s+.012),q);d.copy(q).sub(p);if(d.lengthSq()<1e-9)d.copy(l.Bv).sub(l.A);d.normalize();X.set(...Ls.ref).cross(d);if(X.lengthSq()<.01)X.set(Ls.ref[2],0,Ls.ref[0]);X.normalize();Z.copy(X).cross(d);if(l.i%2){const a=X.clone();X.copy(Z);Z.copy(a).negate()}m.makeBasis(X,d,Z);m.scale(q.setScalar(e<=0?1e-5:l.e*Math.min(1,e/.07)));m.setPosition(p);o.setMatrixAt(j,m)});o.instanceMatrix.needsUpdate=true}
 
 /* ───────── medusas: campana con grosor, canales, gónadas, brazos con volantes y tentáculos ───────── */
 function medusa(r,x,y,z,ph,g2){const g=new T.Group(),u={t:G.t,ph:{value:ph},op:{value:0},co:G.jc,uL:G.nivel};
@@ -720,10 +716,10 @@ function revelado(){const S=(fs,u)=>new T.ShaderMaterial({uniforms:u,depthTest:f
  post={rt,b,u:fi.uniforms,size(w,h){rt.setSize(w,h);const f=[4,4,12,12];b.forEach((r,i)=>r.setSize(Math.max(2,w/f[i]|0),Math.max(2,h/f[i]|0)))},go(){ren.setRenderTarget(rt);ren.clear();ren.render(scene,cam);br.uniforms.a.value=rt.texture;pasa(br,b[0]);
   const bk=(x,y,k)=>{bl.uniforms.a.value=x.texture;bl.uniforms.d.value.set(1/y.width*k,0);pasa(bl,y);bl.uniforms.a.value=y.texture;bl.uniforms.d.value.set(0,1/y.height*k);pasa(bl,x)};bk(b[0],b[1],1);bk(b[0],b[1],1.6);bl.uniforms.a.value=b[0].texture;bl.uniforms.d.value.set(0,0);pasa(bl,b[1]);pasa(bl,b[2]);bk(b[2],b[3],1);bk(b[2],b[3],1.8);bl.uniforms.a.value=b[2].texture;bl.uniforms.d.value.set(0,0);pasa(bl,b[3]);pasa(fi,null)}}}
 
-async function montar(){T=window.THREE_;_ce=new T.Euler();_cv=new T.Vector3();G.pies={value:[new T.Vector4(0,0,1,0),new T.Vector4(0,0,1,0)]};G.pisa={value:new T.Vector2()};
+async function montar(){T=window.THREE_;_ce=new T.Euler();_cv=new T.Vector3();_cq=new T.Quaternion();G.pies={value:[new T.Vector4(0,0,1,0),new T.Vector4(0,0,1,0)]};G.pisa={value:new T.Vector2()};
  ren=new T.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:!!window.__cap});if(!ren.extensions.has('EXT_color_buffer_float')&&!ren.extensions.has('EXT_color_buffer_half_float'))throw Error('HDR');
  ren.outputColorSpace=T.LinearSRGBColorSpace;ren.toneMapping=T.NoToneMapping;ren.autoClear=false;ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFShadowMap;
- scene=new T.Scene();scene.background=new T.Color(0);cam=new T.PerspectiveCamera(60,1,.05,12);for(const k of['t','nivel','ca','den','brasa','logo','pen','tur'])G[k]={value:0};G.uno={value:1};G.foco={value:new T.Vector3(0,1,0)};G.cero={value:0};G.tin={value:new T.Vector3(1,1,1)};G.fog={value:new T.Vector3()};G.jc={value:new T.Vector3(.5,.8,1)};
+ scene=new T.Scene();scene.background=new T.Color(0);cam=new T.PerspectiveCamera(60,1,.05,12);for(const k of['t','nivel','ca','den','brasa','logo','pen','tur','lot'])G[k]={value:0};G.uno={value:1};G.foco={value:new T.Vector3(0,1,0)};G.cero={value:0};G.tin={value:new T.Vector3(1,1,1)};G.fog={value:new T.Vector3()};G.jc={value:new T.Vector3(.5,.8,1)};
  {const s=new T.Scene();const bx=(w,h,d,x,y,z,c,i)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);s.add(m)};bx(6,5,6,0,0,0,0xd8dcd8,.30);bx(1.1,.1,1.1,0,2.3,0,0xffffff,16);bx(.5,1.6,.1,2.2,.4,2.6,0xffffff,2.2);bx(6,.1,6,0,-2.4,0,0x9aa4a4,.2);scene.environment=new T.PMREMGenerator(ren).fromScene(s,.03).texture;
   const p=new T.Scene(),b2=(w,h,x,y,z,i,c=0xffffff)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);p.add(m)};p.background=new T.Color(.045,.052,.058);b2(5,2.2,0,4,1.5,5.5);b2(1.1,5,4,.6,2.6,4.2);b2(.7,5,-4,.4,2.2,3.2);b2(3,.8,.6,-.6,5,1.4);b2(2.4,1.1,0,-4,1,.7);b2(1,4,2,1,-4,1.6);G.plata=new T.PMREMGenerator(ren).fromScene(p,.012).texture}
  LUZ={h:new T.HemisphereLight(0xffffff,0x9a9a90,1),s:new T.SpotLight(0xffffff,9,0,1.15,1,1.7),f:new T.PointLight(0xff5a14,0,5,1.6),r:new T.PointLight(0xffffff,0,4,1.6)};LUZ.s.position.set(-.80,3.37,.51);LUZ.s.target.position.set(-.27,.51,-.63);LUZ.s.castShadow=true;LUZ.s.shadow.mapSize.setScalar(tactil?768:1024);LUZ.s.shadow.camera.near=.3;LUZ.s.shadow.camera.far=5;LUZ.s.shadow.bias=-.0012;LUZ.s.shadow.normalBias=.012;LUZ.s.shadow.radius=2.8;LUZ.f.position.set(0,.5,-.8);LUZ.r.position.set(.35,1.6,.75);scene.add(LUZ.h,LUZ.s,LUZ.s.target,LUZ.f,LUZ.r);
@@ -867,7 +863,8 @@ const LATIDO=`float latido(float x){float p=fract(x/3.2)*3.2;
  float a=smoothstep(0.,.24,p)*exp(-max(0.,p-.24)*3.8),b=.74*smoothstep(.54,.80,p)*exp(-max(0.,p-.80)*1.9);return clamp(max(a,b),0.,1.);}
 `;
 function setas(){
- const g=G.setas=new T.Group();scene.add(g);g.visible=false;const u=g.userData={t:G.t,op:{value:0},qu:{value:still?1:0}};
+ const g=G.setas=new T.Group();scene.add(g);g.visible=false;g.rotation.y=-Math.PI/2; // plantadas para la pared x+ y giradas a la z+
+ const u=g.userData={t:G.t,op:{value:0},qu:{value:still?1:0}};
  let sd=711;const az=()=>{sd=sd*16807%2147483647;return sd/2147483647},en=(a,b)=>a+(b-a)*az(),NA=tactil?20:30;
  // ── formas: cada una con su borde ondulado, sus muescas y sus láminas ──
  const PERFIL=[
@@ -957,7 +954,7 @@ function setas(){
  fn:'normal=relief(normal,-vViewPosition,alt);',
  fe:`{float fino=zo>1.5?.95:zo>.5?mix(.22,.80,smoothstep(.15,1.,rr)):.34;float bo=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.2);
  
- vec3 nW=inverseTransformDirection(normal,viewMatrix),lz=normalize(vec3(-.25,1.75,-.35)-wp3);float df=max(0.,dot(nW,lz))*.75+.25*max(0.,dot(normal,normalize(vViewPosition)));
+ vec3 nW=inverseTransformDirection(normal,viewMatrix),lz=normalize(vec3(.35,1.75,-.25)-wp3);float df=max(0.,dot(nW,lz))*.75+.25*max(0.,dot(normal,normalize(vViewPosition)));
  totalEmissiveRadiance+=ca*vF.y*((E0+E1*la)*(fino+.55*bo)+vec3(.80,.95,1.)*df*.80);}`.replace('E0','.34').replace('E1','1.38')});
  m.userData.vs=s=>`attribute vec3 zo,aP;attribute vec4 a0,a1,aR,aA,aB;attribute float aG;varying vec4 vZ;varying vec3 vA,vB;varying vec2 vF;uniform float op,qu;\n${LATIDO}
  mat3 marco(vec3 t,vec3 r){vec3 x=normalize(cross(t,r)+vec3(1e-5,0.,0.));return mat3(x,t,cross(x,t));}\n`+s.vertexShader.replace('#include <beginnormal_vertex>',`
@@ -983,7 +980,7 @@ function setas(){
     gl_FragColor=vec4(c*op,op*(.62*exp(-r*r*7.)+.22*h*fa));}`}));o.renderOrder=1;o.frustumCulled=false;g.add(o)}
 }
 
-async function resto(){await Promise.all([figura('hueso'),cadenas(),peces()]);tortuga();osario();setas();medusa(.151,.527,1.452,-.29,.2,1);medusa(.09,1.15,1.803,.558,.6,1);medusa(.078,.85,1.207,-1.015,.85,1)}
+async function resto(){await Promise.all([figura('hueso'),cadenas(),peces()]);tortuga();osario();setas();medusa(.151,.29,1.452,.527,.2,1);medusa(.09,-.558,1.803,1.15,.6,1);medusa(.078,1.015,1.207,.85,.85,1)}
 let W=1,Hh=1,pr=Math.min(devicePixelRatio||1,tactil?1.2:1.5);const prMin=tactil?.7:.82;
 const size=()=>{W=innerWidth;Hh=innerHeight;if(!ren)return;ren.setPixelRatio(pr);ren.setSize(W,Hh,false);post.size(Math.round(W*pr),Math.round(Hh*pr));post.u.as.value=W/Hh;if(AIR)AIR.u.h.value=Hh*pr};
 const isMob=()=>W/Hh<=1||(W<=760&&Hh>510);
@@ -996,9 +993,9 @@ const base=k=>{const s=SC[k],[x,y,z]=s.c,mb=isMob(),o={x,y,z,yaw:Math.atan2(x-s.
  if(mb){o.v=k==='inicio'?77:Math.min(103,s.v+36);if(k==='videoclips'||k==='genesis')o.v=107;if(k!=='inicio')o.sy=k==='lavey'?.49:.435;else o.sy=-.035}else{if(k!=='inicio')o.sx=-.46;if(W/Hh<1.5)o.v+=6}return o};
 const sel=k=>document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
 function go(k){if(!Object.prototype.hasOwnProperty.call(SC,k)||k===cur&&!trip)return;if(!dentro){destino=k;return}if(clean)cinema(false)
- const startLift=orbit.offset;rueda=0;resetTrack();cur=k;close();sel(k);$('#pista').classList.remove('on');const h=k==='inicio'?'':'#'+k;if(location.hash!==h)try{history.replaceState(null,'',h||location.pathname)}catch{}
+ const startLift=orbit.offset;rueda=0;resetTrack();const sen=turno(k)-turno(cur),de=trip&&trip.de?[...trip.de,cur]:[cur];cur=k;close();sel(k);$('#pista').classList.remove('on');const h=k==='inicio'?'':'#'+(k==='videoclips'?'videos':k);if(location.hash!==h)try{history.replaceState(null,'',h||location.pathname)}catch{}
  B.classList.toggle('in',k!=='inicio');if(!ready){B.classList.toggle('claro',k==='lavey');show();return}
- const n=Math.abs(SC[k].p-pos);uy=((uy+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;trip={k,a:pos,b:SC[k].p,t:0,D:still?.6:n<.05?1:clamp(1+n*.25,1.25,2)+(Math.min(pos,SC[k].p)<.5?(n<1.05?1.75:.7):0)+(n>.2&&pos>2.8&&SC[k].p>2.8?.54:0),v0:{...view,y:view.y+startLift},uy,up,wx,wz,lo};
+ const n=Math.abs(SC[k].p-pos);uy=((uy+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;trip={k,sen,de,a:pos,b:SC[k].p,t:0,D:still?.6:Math.max(1+.38*Math.abs(giro(view.yaw,base(k).yaw,sen)),n<.05?1:clamp(1+n*.25,1.25,2)+(Math.min(pos,SC[k].p)<.5?(n<1.05?2.25:.7):0)+(n>.2&&pos>2.8&&SC[k].p>2.8?.54:0)),v0:{...view,y:view.y+startLift},uy,up,wx,wz,lo};
  if(filt&&playing&&n>.3){const q=filt.frequency,n0=filt.context.currentTime;q.cancelScheduledValues(n0);q.setValueAtTime(Math.min(q.value,18000),n0);q.exponentialRampToValueAtTime(700,n0+.4);q.setValueAtTime(700,n0+trip.D*.6);q.exponentialRampToValueAtTime(18000,n0+trip.D+.5)}}
 const cls=()=>ORDER.forEach(k=>B.classList.toggle(k,k===cur));
 function espera(form){
@@ -1037,8 +1034,8 @@ function espera(form){
 function show(){cls();if(cur==='inicio'||clean)return;const p=$('#p');p.innerHTML='<div>'+PANEL[cur]()+'</div>';p.setAttribute('aria-label',SC[cur].nav);if(cur==='merch'&&!MERCH.length)espera(p.querySelector('#espera'));p.scrollTop=0;p.inert=false;p.offsetWidth;B.classList.add('open');p.focus({preventScroll:true});if(p.querySelector('[data-v]'))probe()}
 function close(){$('#p').inert=true;B.classList.remove('open');B.classList.remove(...ORDER)}
 const ez=s=>s<.5?2*s*s:1-Math.pow(-2*s+2,2)/2,ez3=s=>s<.5?4*s*s*s:1-Math.pow(-2*s+2,3)/2;
-let claro=false,girado=0;
-let _ce=null,_cv=null;
+let claro=false,girado=0,LEV=null;
+let _ce=null,_cv=null,_cq=null;
 /* Torso fixed at the pelvis. A slight thoracic twist only at end range. */
 const RAD=Math.PI/180,ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const SIG={y:0,x:0,b:0,z:0,side:0,lunge:0,px:0,py:0};
@@ -1060,19 +1057,21 @@ function sigue(dt,t,dx,dy,dz,hr){
  const roll=still?0:-.073-.079*skull+.036*Math.sin(t*.64)-.051*(1-Math.cos(aim));
  SIG.z+=(roll-SIG.z)*drive(10);
 }
-// Describir un arco entre paredes para librar las cadenas en ambos sentidos.
-function curvaSala(o,a,b,e){
- const w=4*e*(1-e),lo=Math.min(a,b),hi=Math.max(a,b);
- if(lo===SC.merch.p&&hi===SC.redes.p){
-   o.x-=.368*w;o.y+=.032*w;o.z-=.424*w;
- }else if(lo===SC.redes.p&&hi===SC.tour.p){
-   o.x+=.42*w;o.y-=.168*w;o.z-=.211*w
- }
+/* La habitación es una vuelta de 360°: avanzar una página es girar a la derecha (el ángulo baja) y retroceder, a la izquierda.
+   Si por ese lado hubiera que dar casi la vuelta entera, se ataja por el otro. */
+const turno=k=>Math.max(0,ORDER.indexOf(k)),pagina=h=>h==='videos'?'videoclips':h;
+function giro(de,a,sen){const d=ang(a-de),q=sen>0&&d>0?d-2*Math.PI:sen<0&&d<0?d+2*Math.PI:d;return Math.abs(q)<3.8?q:d}
+// la cámara no cruza la celda en línea recta: rodea el centro, con el mismo giro que la mirada
+function rodea(o,A,Bb,dy,e){
+ const f=ss(.55,1.05,Math.abs(dy));if(f<=0)return;
+ const a=Math.atan2(A.x,A.z);let d=ang(Math.atan2(Bb.x,Bb.z)-a);d+=Math.round((dy-d)/(2*Math.PI))*2*Math.PI;
+ const r=mix(Math.hypot(A.x,A.z),Math.hypot(Bb.x,Bb.z),e);o.x=mix(o.x,Math.sin(a+d*e)*r,f);o.z=mix(o.z,Math.cos(a+d*e)*r,f)
 }
 function tick(dt,t){G.t.value=still?3:t;const V=['x','y','z','yaw','pitch','v','sx','sy'];
- if(trip){const P=trip;P.t+=dt;const s=clamp(P.t/P.D,0,1),g=base(P.k),e=ez3(s);let dy=g.yaw-P.v0.yaw;dy-=Math.round(dy/(2*Math.PI))*2*Math.PI;for(const q of V)view[q]=q==='yaw'?P.v0.yaw+dy*e:mix(P.v0[q],g[q],e);
-  curvaSala(view,P.a,P.b,e);const lejos=Math.sin(Math.PI*e)*(Math.abs(P.b-P.a)>.3?1:0);view.v+=lejos*7;view.sx*=1-lejos*.55;const e1=1-ez(clamp(s*2.2,0,1));uy=P.uy*e1;up=P.up*e1;wx=P.wx*e1;wz=P.wz*e1;pos=mix(P.a,P.b,ez(clamp((s-.04)/.92,0,1)));lo=mix(P.lo,P.k==='inicio'?1:0,P.k==='inicio'?ss(.6,1,s):ss(0,.25,s));
-  if(!P.o&&s>.6){P.o=1;show()}if(s>=1){pos=P.b;trip=null}}
+ if(trip){const P=trip;P.t+=dt;const s=clamp(P.t/P.D,0,1),g=base(P.k),e=ez3(s);const dy=giro(P.v0.yaw,g.yaw,P.sen);for(const q of V)view[q]=q==='yaw'?P.v0.yaw+dy*e:mix(P.v0[q],g[q],e);
+  rodea(view,P.v0,g,dy,e);const lejos=Math.sin(Math.PI*e)*(Math.abs(P.b-P.a)>.3?1:0);view.v+=lejos*7;view.sx*=1-lejos*.55;const e1=1-ez(clamp(s*2.2,0,1));uy=P.uy*e1;up=P.up*e1;wx=P.wx*e1;wz=P.wz*e1;pos=mix(P.a,P.b,ez(clamp((s-.04)/.92,0,1)));lo=mix(P.lo,P.k==='inicio'?1:0,P.k==='inicio'?ss(.6,1,s):ss(0,.25,s));
+  if(!P.o&&s>.6&&(P.k!=='lavey'||pos<.5||s>.8)){P.o=1;show()} // la página clara espera a que la sala se quede blanca
+  if(s>=1){pos=P.b;trip=null}}
  else{const g=base(cur);if(!dentro){g.x=1.40;g.z=1.40;g.y=1.45;g.v+=4}const k=1-Math.exp(-dt*(entra>0?1.5:6));entra-=dt;for(const q of V)view[q]+=(q==='yaw'?ang(g.yaw-view.yaw):g[q]-view[q])*k;
   const actor=hasFigure(),libre=dentro&&(cur==='inicio'||clean),am=tactil||orbit.on?0:actor?(libre?.103:.047):dentro?(libre?.8:.26):.10,ap=tactil||orbit.on?0:actor?(libre?.065:.034):libre?.55:.14,kk=1-Math.exp(-dt*5);if(!drag){lx+=(mx*am-lx)*kk;ly+=(my*ap-ly)*kk;if(!actor&&libre&&!still&&enc){const e=Math.max(0,Math.abs(mx)-.6)/.4;uy-=Math.sign(mx)*e*e*1.7*dt}}
   const f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)+rueda,
@@ -1088,7 +1087,11 @@ function tick(dt,t){G.t.value=still?3:t;const V=['x','y','z','yaw','pitch','v','
   }
   if(!dentro)uy=still?0:Math.sin(t*.25)*.04}
  // ── dónde está él ──
- const fr=ss(2.15,2.95,pos),uu=clamp((pos-.20)/.79,0,1),fl=ss(0,.9,uu),hx=mix(mix(-.60,-.42,fl),0,fr),hz=mix(mix(-.60,-.42,fl),-.52,fr),hy=mix(.045,.20,fl),hr=mix(Math.PI/4,0,fr);
+ const fr=ss(2.15,2.95,pos),uu=pos>=1?1:pos<=0?0:pos<.5?Math.sqrt(pos/2):1-Math.sqrt((1-pos)/2), // de 0 a 1, a ritmo constante mientras dura el viaje
+   calma=ss(.72,1,uu),fl=ss(0,.9,uu);
+ // ya flotando, el agua le mece un poco las piernas
+ if(pos<1.83||!LEV||LEV.u<1)LEV=(HOM.flota.levita||=levitacion(HOM.flota))(uu,still?0:calma*.050*Math.sin(t*.83+.6),still?0:calma*.060*Math.sin(t*.83-.5));
+ const hx=mix(-.6+LEV.av*Math.SQRT1_2,0,fr),hz=mix(-.6+LEV.av*Math.SQRT1_2,-.52,fr),hy=mix(.045,.20,fl),hr=mix(Math.PI/4,0,fr);
  if(trip?.back){
   const q=ez(clamp(trip.t/trip.D,0,1)),r=mix(trip.rad,Math.hypot(view.x-hx,view.z-hz),q);
   uy=ang(trip.off-hr)*(1-q);up=trip.up*(1-q);
@@ -1096,7 +1099,7 @@ function tick(dt,t){G.t.value=still?3:t;const V=['x','y','z','yaw','pitch','v','
   const d=Math.min(r,(1.465-Math.sign(sn)*hx)/Math.max(.001,Math.abs(sn)),(1.465-Math.sign(cs)*hz)/Math.max(.001,Math.abs(cs)));
   wx=hx+d*sn-view.x;wz=hz+d*cs-view.z;
  }
- const eyeY=hy+mix(.90,1.702,fl)+.064*ss(1.3,1.9,pos);
+ const eyeY=LEV.y+.749+.064*ss(1.3,1.9,pos);
  // Orbit inside the cell. The wall can restrict radius without losing the requested zoom.
  if(orbit.on&&!trip&&hasFigure()){
    if(!orbit.seeded){
@@ -1130,24 +1133,26 @@ function tick(dt,t){G.t.value=still?3:t;const V=['x','y','z','yaw','pitch','v','
    uy=ang(orbit.a-view.yaw);up=mix(0,tilt-view.pitch,orbit.reveal);
  }else{orbit.seeded=false;orbit.offset=0}
  let X=view.x+wx,Z=view.z+wz;if(!trip||trip?.back){if(pos<3.4){const dx=X-hx,dz=Z-hz,r=Math.hypot(dx,dz)||1,m=pos<.5?.60:.43;if(r<m){X=hx+dx/r*m;Z=hz+dz/r*m}}X=clamp(X,-1.46,1.46);Z=clamp(Z,-1.46,1.46);wx=X-view.x;wz=Z-view.z}
+ // mientras lo suben, la cámara levanta la vista lo justo para no cortarle la cabeza
+ let alza=0;if(trip&&!trip.back&&hasFigure()&&uu>0&&uu<1){const n=Math.atan2(eyeY+.195-view.y,Math.max(.3,Math.hypot(X-hx,Z-hz)))-Math.atan(Math.max(.28,.92-view.sy)*Math.tan(view.v*RAD*.5))-view.pitch;alza=.5*(n+Math.sqrt(n*n+.002))*ss(.04,.22,uu)*(1-ss(.84,1,uu))}
  sigue(dt,t,X-hx,view.y+orbit.offset-eyeY,Z-hz,hr);
- const bo=still||pos<.5?0:Math.sin(t*.8)*.012;cam.position.set(X,view.y+bo+orbit.offset,Z);cam.rotation.order='YXZ';cam.rotation.set(clamp(view.pitch+up-ly,-1.4,1.4),view.yaw+uy-lx,still||pos<.5?0:Math.sin(t*.5)*.007);cam.fov=view.v;cam.aspect=W/Hh;cam.updateProjectionMatrix();cam.projectionMatrix.elements[8]=-view.sx;cam.projectionMatrix.elements[9]=-view.sy;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();cam.updateMatrixWorld();
+ const bo=still||pos<.5?0:Math.sin(t*.8)*.012;cam.position.set(X,view.y+bo+orbit.offset,Z);cam.rotation.order='YXZ';cam.rotation.set(clamp(view.pitch+up+alza-ly,-1.4,1.4),view.yaw+uy-lx,still||pos<.5?0:Math.sin(t*.5)*.007);cam.fov=view.v;cam.aspect=W/Hh;cam.updateProjectionMatrix();cam.projectionMatrix.elements[8]=-view.sx;cam.projectionMatrix.elements[9]=-view.sy;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();cam.updateMatrixWorld();
  // ── ambiente ──
- const niv=pos<=1.5?mix(-.75,3.75,ss(.0,.62,pos)):mix(3.75,-.75,ss(4.10,4.66,pos)),ag=clamp((niv+.2)/3.2,0,1),dk=ss(2.15,2.95,pos),fu=ss(4.45,4.95,pos),bajo=cam.position.y<niv?1:0;G.nivel.value=niv;G.bone.value=ss(1.35,1.96,pos);G.logo.value=W/Hh<1.33||W<761?0:lo;G.moho.value=mix(.02,1,ss(.15,.9,pos));
+ const niv=pos<=1.5?mix(-.75,3.75,ss(.15,.80,pos)):mix(3.75,-.75,ss(4.10,4.66,pos)),ag=clamp((niv+.2)/3.2,0,1),dk=ss(2.15,2.95,pos),fu=ss(4.45,4.95,pos),bajo=cam.position.y<niv?1:0;G.nivel.value=niv;G.bone.value=ss(1.35,1.96,pos);G.logo.value=W/Hh<1.33||W<761?0:lo;G.moho.value=mix(.02,1,ss(.30,.96,pos));
  const v3=(o,a,b,k)=>o.set(mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k));v3(G.tin.value,[.65,.90,1.0],[.55,.84,.95],dk);v3(G.fog.value,[.038,.124,.159],[.014,.039,.055],dk);G.den.value=mix(.155,.155,dk);G.ca.value=still?.5:mix(1.58,1.15,dk);v3(G.jc.value,[.42,.80,.92],[.22,.62,1.15],dk);
- const tr=pos<1.02?Math.sin(Math.PI*clamp((pos-.03)/.92,0,1)):0;G.den.value+=tr*.30;G.tur.value=still?0:tr;G.pen.value=mix(mix(.07,.58,ag),.64,dk)*(1-fu*.8);G.foco.value.set(hx,mix(.75,1.32,fl),hz);
+ const tr=pos<1.02?Math.sin(Math.PI*clamp((pos-.26)/.72,0,1)):0;G.den.value+=tr*.17;G.tur.value=still?0:tr;G.pen.value=mix(mix(.07,.58,ag),.64,dk)*(1-fu*.8);G.foco.value.set(hx,mix(.75,1.32,clamp((LEV.y-.216)/.937,0,1)),hz);G.lot.value=1-ss(.52,.80,uu);
  const resp=still?1:.95+.05*Math.sin(t*.37)*Math.sin(t*.23+1);LUZ.s.intensity=mix(mix(mix(16,11,ag),12,dk),.5,fu)*resp;LUZ.s.color.setRGB(mix(1,mix(.94,.74,dk),ag),mix(.965,mix(.97,.80,dk),ag),mix(.91,1,ag));
  const am=mix(mix(mix(1.96,.71,ag),.37,dk),.05,fu)*resp;LUZ.h.intensity=am+dk*.20;LUZ.h.groundColor.setRGB(.67,.69,.70);LUZ.r.position.set(hx-.48,2.45,hz-.36);LUZ.r.intensity=ag*(1.2+dk*.18)*(1-fu);LUZ.r.color.setRGB(.59,.81,1);scene.environmentIntensity=mix(mix(mix(.43,.22,ag),.22,dk),.12,fu);for(const m of G.cm)m.envMapIntensity=mix(mix(.69,.84,ag),.78,dk);
  const lla=.8+.25*Math.sin(t*11)*Math.sin(t*7.3)+.12*Math.sin(t*23);LUZ.f.position.set(mix(hx+.75,-1.05,fu),mix(.92,.33,fu),mix(hz+.78,.14,fu));
  LUZ.f.color.setRGB(mix(.55,1,fu),mix(.80,.14,fu),mix(.91,.008,fu));
- LUZ.f.intensity=fu*1.82*lla+ag*(.55+.30*dk);G.brasa.value=fu;post.u.ag.value=still?0:bajo*ag;post.u.cl.value=.35*(1-ss(.1,.6,pos));post.u.sa.value=ss(.2,.8,pos);post.u.ex.value=mix(mix(1.86,1.58,ag),1.65,dk*(1-fu));const cl=pos<.30;if(cl!==claro)B.classList.toggle('claro',claro=cl);
+ LUZ.f.intensity=fu*1.82*lla+ag*(.55+.30*dk);G.brasa.value=fu;post.u.ag.value=still?0:bajo*ag;post.u.cl.value=.35*(1-ss(.1,.6,pos));post.u.sa.value=ss(.2,.8,pos);post.u.ex.value=mix(mix(1.86,1.58,ag),1.65,dk*(1-fu));const cl=pos<.50;if(cl!==claro)B.classList.toggle('claro',claro=cl);
  G.plume.position.set(hx,0,hz);G.plume.rotation.y=hr;
  G.plume.material.uniforms.power.value=ag*ss(.28,.93,pos)*(1-ss(3.,3.4,pos))*.68;G.plume.visible=G.plume.material.uniforms.power.value>.01;
  AIR.u.op.value=Math.max(ag*(1-fu),fu);AIR.u.fi.value=fu>.5?1:0;
  // ── la historia ──
  const k=ss(2.12,2.95,pos);if(k!==girado||PADS[0].last<0){arrancar(k,t);girado=k}
  if(G.restos){const f=ss(2.68,2.95,pos)*(1-ss(3.12,3.59,pos));G.restos.visible=f>.001;G.restos.position.y=(f-1)*.18}
- const be=(playing?(au.currentTime-FASE):t*.62)*BPM/60,pul=Math.pow(.5+.5*Math.cos(be*2*Math.PI),1.5),bobY=still?0:(Math.sin(t*.8)*.028+Math.sin(uu*Math.PI*2.5)*.05*(1-uu))*fl,rz=still?0:Math.sin(t*.55)*.028*fl+Math.sin(uu*Math.PI)*.07,rx=still?0:Math.sin(t*.43)*.022*fl+Math.sin(uu*Math.PI)*.10;
+ const be=(playing?(au.currentTime-FASE):t*.62)*BPM/60,pul=Math.pow(.5+.5*Math.cos(be*2*Math.PI),1.5),bobY=still?0:Math.sin(t*.8)*.028*calma,rz=still?0:Math.sin(t*.55)*.028*calma,rx=still?0:Math.sin(t*.43)*.022*calma;
  const pon=(h,on,dis)=>{if(!h)return;h.gr.visible=on;if(!on)return;h.gr.position.set(hx,hy+bobY,hz);h.gr.rotation.set(rx*.58,hr,rz*.50,'YXZ');h.dis.value=dis;
    h.torso.value=SIG.b;h.c.rotation.y=SIG.b;
    if(h.aire){const f=(t/3.6)%1,a=f<.26?1-2*ss(0,.26,f):f<.40?-1+.10*Math.sin((f-.26)*90):-1+2*ss(.40,1,f);h.aire.value=still?0:a*mix(.0062,.0040,fl)}
@@ -1155,33 +1160,33 @@ function tick(dt,t){G.t.value=still?3:t;const V=['x','y','z','yaw','pitch','v','
    if(h===HOM.hueso){
      h.no.value.set(SIG.x+breath-.022,SIG.y,SIG.z);
      h.jaw.value=still?0:.004+.003*Math.sin(t*.9)+.031*SIG.lunge;
-   }else{
-     
-     h.no.value.set(SIG.x+breath+mix(-.06,.015,fl),SIG.y,SIG.z+.06*fl);
+   }else{ // mientras la fuerza lo sube, la cabeza cuelga hacia atrás y deja de seguirte
+     const g=LEV.mira;h.no.value.set((SIG.x+mix(-.06,.015,fl)-LEV.inc*.8)*g+LEV.cab+breath,SIG.y*g,(SIG.z+.06*fl)*g+LEV.cabz);
    }};
  const a2=ss(1.22,1.82,pos),a3=ss(3.06,3.62,pos); 
  pon(HOM.flota,pos<1.83,a2);
  if(pos<1.83&&HOM.flota){
-   const h=HOM.flota,P=(h.poseArticulada||=articulacion(h))(uu),lev=ss(.60,1,uu);
-   // la cadera manda: los pies se quedan donde pisan y el cuerpo se levanta sobre ellos
+   const h=HOM.flota,lev=ss(.80,1,uu),te=still?0:ss(.01,.05,uu)*(1-ss(.50,.70,uu))*(.75+.8*ss(.15,.19,uu)*(1-ss(.24,.31,uu))+.45*ss(.37,.42,uu)*(1-ss(.48,.58,uu))),t1=Math.sin(t*57)+.6*Math.sin(t*83+1.3),t2=Math.sin(t*49+2)+.6*Math.sin(t*76);
+   // cuelga de la cadera calculada; el temblor es de lo que tira de él
    if(lev<1){
-     const e=_ce.set(P.inc+rx*.58*lev,hr,rz*.50*lev,'YXZ'),c=_cv.set(0,.953,.003*h.gr.scale.z).applyEuler(e),y=mix(P.y,hy+bobY+.953,lev);
+     const e=_ce.set(LEV.inc+rx*.58*lev+te*t1*.0055,hr+LEV.vuelta+te*t2*.004,LEV.la+rz*.50*lev+te*t2*.0065,'YXZ'),c=_cv.set(0,.953,.003*h.gr.scale.z).applyEuler(e),X0=-.6+LEV.av*Math.SQRT1_2;
      h.gr.rotation.copy(e);
-     h.gr.position.set(mix(-.6+P.av*Math.SQRT1_2-c.x,hx,lev),mix(y-c.y,hy+bobY,lev),mix(-.6+P.av*Math.SQRT1_2-c.z,hz,lev));
-     h.no.value.x-=P.inc*.80;
+     h.gr.position.set(mix(X0-c.x,hx,lev),mix(LEV.y+te*t1*.0022-c.y,hy+bobY,lev),mix(X0-c.z,hz,lev));
+     h.no.value.x+=te*t2*.016;h.no.value.z+=te*t1*.012;
    }
    h.entre(uu);h.collar();
-   // sombra de contacto de cada pie donde de verdad pisa
-   if(P.piernas&&(lev<1||G.pisa.value.x>0)){h.gr.updateMatrixWorld();P.piernas.forEach((r,i)=>{const v=G.pies.value[i],y=_cv.set(0,-.112,.090).applyQuaternion(r.q3).add(r.ankle).applyMatrix4(h.gr.matrixWorld).y;v.x=_cv.x;v.y=_cv.z;_cv.set(0,-.51,.86).applyQuaternion(r.q3).transformDirection(h.gr.matrixWorld);const l=Math.hypot(_cv.x,_cv.z)||1;v.z=_cv.x/l;v.w=_cv.z/l;G.pisa.value.setComponent(i,lev>=1?0:Math.exp(-Math.max(0,y-.075)/.045))})}
+   // sombra de contacto de cada pie, solo donde de verdad pisa
+   if(uu<.4||G.pisa.value.x>0){h.gr.updateMatrixWorld();for(const i of[0,1]){const q=_cq.copy(h.pq.value[3*i+2]),v=G.pies.value[i],y=_cv.set(0,-.112,.090).applyQuaternion(q).add(h.pj.value[2*i+1]).applyMatrix4(h.gr.matrixWorld).y;v.x=_cv.x;v.y=_cv.z;_cv.set(0,-.51,.86).applyQuaternion(q).transformDirection(h.gr.matrixWorld);const l=Math.hypot(_cv.x,_cv.z)||1;v.z=_cv.x/l;v.w=_cv.z/l;G.pisa.value.setComponent(i,uu>=.4?0:Math.exp(-Math.max(0,y-.075)/.045))}}
    h.vis.value=1;h.c.visible=a2<.55
  }
  pon(HOM.hueso,pos>1.2&&pos<3.63,a3);if(HOM.hueso){HOM.hueso.c.visible=a2>=.55&&a3<.5;HOM.hueso.linen.visible=a2>.36&&a3<.98}
- {const u=AIR.b,e=pos<1?(pos-.16)/.80:pos<2?(pos-1.16)/.78:(pos-3.02)/.72,on=e>0&&e<1;u.o.visible=on;u.o.position.set(hx,hy,hz);u.u.e.value=e;u.u.op.value=on?1:0}
- if(G.setas){const f=ss(3.20,3.66,pos)*(1-ss(3.72,3.95,pos));G.setas.visible=f>.002;G.setas.userData.op.value=f}
- for(const g of JEL){const d=g.userData,w=d.g2?ss(3.3,3.75,pos)*(1-ss(4.1,4.4,pos)):ss(.72,1,pos)*(1-ss(1.5,2.04,pos));d.u.op.value=w;g.visible=w>.01;if(!g.visible)continue;const m=(t*.42+d.ph)%1,em=.05*(ss(0,.3,m)-m);g.position.set(d.x+Math.sin(t*.17+d.ph*9)*.20,d.y+Math.sin(t*.27+d.ph*7)*.09+em,d.z+Math.cos(t*.14+d.ph*5)*.17);g.rotation.set(Math.sin(t*.23+d.ph*6)*.30,t*.06,Math.cos(t*.19+d.ph*8)*.32)}
+ {const u=AIR.b,e=pos<1?(pos-.32)/.66:pos<2?(pos-1.16)/.78:(pos-3.02)/.72,on=e>0&&e<1;u.o.visible=on;u.o.position.set(hx,hy,hz);u.u.e.value=e;u.u.op.value=on?1:0}
+ const ve=k=>cur===k||!!trip?.de?.includes(k); // en un salto largo solo aparece lo de donde sales y lo de donde llegas
+ if(G.setas){const f=!ve('merch')?0:ss(3.74,3.985,pos)*(1-ss(4.06,4.42,pos));G.setas.visible=f>.002;G.setas.userData.op.value=f}
+ for(const g of JEL){const d=g.userData,w=d.g2?!ve('merch')?0:ss(3.74,4,pos)*(1-ss(4.1,4.4,pos)):ss(.72,1,pos)*(1-ss(1.5,2.04,pos));d.u.op.value=w;g.visible=w>.01;if(!g.visible)continue;const m=(t*.42+d.ph)%1,em=.05*(ss(0,.3,m)-m);g.position.set(d.x+Math.sin(t*.17+d.ph*9)*.20,d.y+Math.sin(t*.27+d.ph*7)*.09+em,d.z+Math.cos(t*.14+d.ph*5)*.17);g.rotation.set(Math.sin(t*.23+d.ph*6)*.30,t*.06,Math.cos(t*.19+d.ph*8)*.32)}
  if(FISH){const w=ss(.72,1,pos)*(1-ss(1.28,1.84,pos));FISH.vis.value=w;FISH.o.visible=w>.01;if(w>.01&&!(still&&FISH.ok)){nadar(t);FISH.ok=1}}
  if(TUR){const w=ss(.72,1,pos)*(1-ss(1.28,1.84,pos));TUR.vis.value=w;TUR.g.visible=TUR.som.visible=w>.01;if(w>.01)gatear(still?3:t)}
- if(CAD){CAD.o.material.envMapIntensity=mix(1.64,.64,fu);const alla=pos>4.6,w=alla?ss(4.60,4.99,pos):ss(3.69,4,pos)*(1-ss(4.36,4.60,pos));CAD.o.visible=w>.001;if(CAD.o.visible)colgar(still?1:t,w,alla)}
+ if(CAD){CAD.o.material.envMapIntensity=mix(1.64,.64,fu);const alla=pos>4.6,w=alla?ss(4.60,4.99,pos):!ve('redes')?0:ss(3.20,3.67,pos)*(1-ss(3.70,3.95,pos));CAD.o.visible=w>.001;if(CAD.o.visible)colgar(still?1:t,w,alla)}
  FUE.u.op.value=fu;FUE.g.visible=fu>.01;if(G.argolla){const{g,aro,col}=G.argolla;g.visible=pos>4.62;if(g.visible){const q=still?1:t;aro.rotation.set(.10+.012*Math.sin(q*.7),0,.022*Math.sin(q*.53+1));col.rotation.set(-.09+.020*Math.sin(q*.9+.4),0,.035*Math.sin(q*.61))}}}
 
 /* ───────── sonido ───────── */
@@ -1232,11 +1237,11 @@ cv.onpointerup=cv.onpointercancel=e=>{dedos.delete(e.pointerId);drag=dedos.size=
 cv.addEventListener('wheel',e=>{e.preventDefault();if(!trip)rueda=clamp(rueda-e.deltaY*.012,-3,3)},{passive:false});
 addEventListener('keydown',e=>{if(e.target.closest?.('#espera')&&e.key!=='Escape')return;if(e.key==='Escape')return void(stop()||(clean?cinema(false):go('inicio')));if(e.ctrlKey||e.metaKey||!$('#v').hidden)return;const k=e.key.toLowerCase();if(/^(w|a|s|d)$/.test(k)||/^arrow/.test(k)&&!(e.target.closest?.('#p')&&/up|down/.test(k)&&$('#p').scrollHeight>$('#p').clientHeight+4)){keys[k]=1;if(/^arrow/.test(k))e.preventDefault()}});
 addEventListener('keyup',e=>delete keys[e.key.toLowerCase()]);addEventListener('blur',()=>keys={});
-addEventListener('hashchange',()=>go(location.hash.slice(1)||'inicio'));addEventListener('resize',size);
+addEventListener('hashchange',()=>go(pagina(location.hash.slice(1))||'inicio'));addEventListener('resize',size);
 
-{const h=location.hash.slice(1);if(Object.prototype.hasOwnProperty.call(SC,h))destino=h;
+{const h=location.hash.slice(1);if(Object.prototype.hasOwnProperty.call(SC,pagina(h)))destino=pagina(h);
  try{await montar()}catch(e){console.warn('sin 3D',e);cur='inicio';ren=null;B.classList.add('fallback');entrar()}
- if(ren){B.classList.add('three');ready=true;cv.style.background='none';let last=performance.now(),sl=0,ct=0,cs=0;if(tactil)ren.shadowMap.autoUpdate=false;
+ if(ren){B.classList.add('three');ready=true;cv.style.background='none';let last=performance.now(),sl=0,ct=0,cs=-1;if(tactil)ren.shadowMap.autoUpdate=false;
  const loop=n=>{if(document.hidden){requestAnimationFrame(loop);last=n;return}const g=n-last,dt=Math.min(.11,g/1000);last=n;if(g<400&&!(tactil&&trip)){sl+=g;if(++ct===45){if(sl/45>(tactil?21:26)){if(pr>prMin){pr=Math.max(prMin,pr*(tactil?.80:.87));size()}else if(ren.shadowMap.autoUpdate){ren.shadowMap.autoUpdate=false;AIR.o.geometry.setDrawRange(0,340)}}sl=ct=0}}tick(dt,n/1000);if(!ren.shadowMap.autoUpdate&&(tactil?++cs%(trip?2:4)===0:trip||ct%3===0))ren.shadowMap.needsUpdate=true;post.go();requestAnimationFrame(loop)};
  entrar();if(window.__cap)window.LV={go,tick,pinta:()=>post.go(),entrar,view,get st(){return{cur,pos,trip}},mira(a,b,c=0,d=0){uy=a;up=b;wx=c;wz=d}};else requestAnimationFrame(loop);
  await resto().catch(e=>console.warn(e));if(tactil&&!window.__cap)await ren.compileAsync(scene,cam).catch(()=>0);window.ALL=1}}

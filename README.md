@@ -1,6 +1,6 @@
 # LaVey LV
 
-Web interactiva en 3D del rapero LaVey LV. Una celda acolchada e inundada que se transforma con cada sección: LaVey LV, Génesis 7:11, Videoclips, Redes, Merch y Tour.
+Web interactiva en 3D del rapero LaVey LV. Una celda acolchada e inundada que se transforma con cada sección: LaVey LV, Génesis 7:11, Vídeos, Redes, Merch y Tour.
 
 Esta es la versión 8.
 
