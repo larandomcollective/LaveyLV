@@ -486,9 +486,8 @@ async function figura(k,mh){const[j,tl,,cara]=await Promise.all([DATOS(`m/${k}.j
  gr.visible=false;gr.scale.set(.94,1,.98);scene.add(gr);HOM[k]={gr,o,c,dis,no,jaw,torso,aire,vis,j,entre,collar,pq,pj,pas,arco};if(hu)HOM[k].linen=shroud(HOM[k]);return HOM[k]}
 
 /* ───────── levitación ─────────
-   Él no hace nada: algo lo coge del pecho y se lo lleva. La cabeza cae hacia atrás, la espalda se arquea y el cuerpo sube tal como
-   estaba, sentado y con las piernas cruzadas. Ya en el aire, las piernas se sueltan por su propio peso y quedan colgando.
-   Los pies no se apoyan nunca: la altura de la cadera sale del punto más bajo del cuerpo en cada momento. */
+   Sin gesto ninguno: sube despacio y seguido tal como estaba, sentado y con las piernas cruzadas, y te sigue mirando.
+   Casi arriba, las piernas se van soltando hasta quedar colgando. Los pies no se apoyan nunca. */
 function curva(us,ps){ // Hermite monótona: pasa por cada clave sin rebasarla
  const n=us.length,D=ps[0].length,m=ps.map(()=>new Float64Array(D));
  for(let c=0;c<D;c++){const s=[];for(let i=0;i<n-1;i++)s.push((ps[i+1][c]-ps[i][c])/(us[i+1]-us[i]));
@@ -496,61 +495,49 @@ function curva(us,ps){ // Hermite monótona: pasa por cada clave sin rebasarla
  return u=>{let i=0;while(i<n-2&&u>us[i+1])i++;const h=us[i+1]-us[i],t=clamp((u-us[i])/h,0,1),t2=t*t,t3=t2*t,o=[];
   for(let c=0;c<D;c++)o.push((2*t3-3*t2+1)*ps[i][c]+(t3-2*t2+t)*h*m[i][c]+(3*t2-2*t3)*ps[i+1][c]+(t3-t2)*h*m[i+1][c]);return o}
 }
-const claves=t=>curva(t.map(k=>k[0]),t.map(k=>k.slice(1)));
-const LEVITA={
- T:3.5, // segundos que dura el gesto: marca la inercia con la que se balancean las piernas
- // momento · lo que ha subido la cadera (m) · avance (m) · torso (°, − hacia atrás) · ladeo (°) · vuelta sobre sí mismo (°) · arco de la espalda (°) · cabeza (°, − hacia atrás) · cabeza ladeada (°) · mirada (1 = te sigue)
- cuerpo:[[0,0,0,3,0,0,0,0,0,1],[.035,0,0,2,0,0,4,-16,3,.5],[.07,.003,0,-3,1,0,12,-38,6,.05],[.11,.010,0,-5,1.6,.5,14,-41,7,0], // se agarrota y la cabeza le cae hacia atrás
-  [.15,.13,.01,-9,2.6,3,17,-36,5,0],[.19,.175,.02,-9,2.2,5,15,-40,6,0],[.235,.190,.03,-8.5,1.2,6,15,-43,5,0], // primer tirón: queda suspendido, temblando, todavía sentado
-  [.33,.50,.06,-14,-1,12,20,-47,2,0],[.40,.66,.09,-14,-2.6,17,20,-45,-1,0],[.48,.735,.13,-12,-2.4,17,18,-41,-3,0], // el tirón de verdad: sube entero, sin deshacer la postura, y gira como colgado de un hilo
-  [.58,.875,.18,-9.5,-1.8,10,14,-32,-5,0],[.68,.98,.22,-5,-.6,0,9,-20,-5,.03],[.77,1.005,.24,-1.5,.5,-4.5,5,-4,-3,.15],[.87,.985,.252,0,.5,-2.5,1,8,1,.5],[1,.937,.25456,0,0,0,0,0,0,1]], // arriba se le aflojan las piernas, lo suelta un poco y vuelve a mirarte
- // cada pierna, en ejes de la celda (x a su izquierda, y arriba, z hacia delante): momento · hacia dónde cae el muslo · hacia dónde cae la tibia · punta del pie caída (°)
- piernas:[
-  {q:[[.69713,.41553,-.22024,-.54115],[-.08675,.07538,.61947,.77656],[-.1615,.30474,.38528,.85593]],rot:108.28, // la que cruza por detrás
-   k:[[.12,0],[.24,-.42,-.12,.90,.925,-.36,-.12,8],[.46,-.42,-.31,.85,.88,-.455,-.17,14],[.53,-.42,-.50,.757,.833,-.537,-.144,16],[.61,-.40,-.62,.67,.74,-.66,-.20,20],[.69,-.30,-.83,.46,.42,-.85,-.34,24],[.78,-.17,-.93,.32,.05,-.95,-.29,24],[.89,-.09,-.995,-.02,-.02,-.985,-.17,18]]},
-  {q:[[.6989,-.43005,.2051,-.53342],[-.20293,.02069,-.58831,.78249],[-.14239,-.28733,-.35022,.88006]],rot:92.93, // la que cruza por delante
-   k:[[.12,0],[.23,.455,-.11,.885,-.905,-.37,.24,8],[.44,.46,-.30,.835,-.87,-.445,.245,14],[.51,.46,-.48,.747,-.85,-.495,.17,16],[.575,.42,-.60,.68,-.72,-.66,.24,18],[.645,.31,-.80,.52,-.30,-.92,.24,22],[.735,.17,-.95,.28,.0,-.98,-.14,24],[.86,.08,-.99,.10,.03,-.965,-.26,18]]}]
-};
+// arranca y se para sin tirón: ni la velocidad ni la aceleración saltan
+const suave=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*t*(t*(6*t-15)+10)};
+// de las piernas cruzadas a las piernas colgando, en ejes de la celda (x a su izquierda, y arriba, z hacia delante): hacia dónde cae el muslo · hacia dónde cae la tibia · punta del pie caída (°) · tobillo suelto (0–1)
+const PIERNAS=[
+ {q:[[.69713,.41553,-.22024,-.54115],[-.08675,.07538,.61947,.77656],[-.1615,.30474,.38528,.85593]],rot:108.28,antes:0, // la que cruza por detrás
+  k:[[-.42,-.12,.90,.925,-.36,-.12,8,.35],[-.42,-.31,.85,.88,-.455,-.17,14,.7],[-.42,-.50,.757,.833,-.537,-.144,16,1],[-.40,-.62,.67,.74,-.66,-.20,20,1],[-.30,-.83,.46,.42,-.85,-.34,24,1],[-.17,-.93,.32,.05,-.95,-.29,24,1],[-.09,-.995,-.02,-.02,-.985,-.17,18,1]]},
+ {q:[[.6989,-.43005,.2051,-.53342],[-.20293,.02069,-.58831,.78249],[-.14239,-.28733,-.35022,.88006]],rot:92.93,antes:.03, // la que cruza por delante, que se suelta un poco antes
+  k:[[.455,-.11,.885,-.905,-.37,.24,8,.35],[.46,-.30,.835,-.87,-.445,.245,14,.7],[.46,-.48,.747,-.85,-.495,.17,16,1],[.42,-.60,.68,-.72,-.66,.24,18,1],[.31,-.80,.52,-.30,-.92,.24,22,1],[.17,-.95,.28,.0,-.98,-.14,24,1],[.08,-.99,.10,.03,-.965,-.26,18,1]]}];
 function levitacion(h){
- const V=T.Vector3,Q4=T.Quaternion,geo=h.o.geometry,at=geo.attributes,RD=Math.PI/180,N=240,orig=at.position.array,tp=at.tipo.array;
+ const V=T.Vector3,Q4=T.Quaternion,geo=h.o.geometry,at=geo.attributes,RD=Math.PI/180,orig=at.position.array,tp=at.tipo.array;
  const v3=(x,y,z)=>new V(x,y,z),X=v3(1,0,0),giraE=(e,a)=>new Q4().setFromAxisAngle(e,a),I=new Q4();
  // de qué pierna es cada punto: por la malla, no por el signo de x (la tela suelta cruza el centro)
  {const n=tp.length,pa=new Int32Array(n),raiz=i=>{while(pa[i]!==i)i=pa[i]=pa[pa[i]];return i},pie=i=>tp[i]===1||tp[i]===3,baja=i=>pie(i)&&orig[3*i+1]<.862,ix=geo.index.array,sx=new Float64Array(n),la=new Float32Array(n);
   for(let i=0;i<n;i++)pa[i]=i;for(let k=0;k<ix.length;k+=3){const a=ix[k],b=ix[k+1],c=ix[k+2];if(baja(a)&&baja(b)&&baja(c)){pa[raiz(a)]=raiz(b);pa[raiz(b)]=raiz(c)}}
   for(let i=0;i<n;i++)if(baja(i))sx[raiz(i)]+=orig[3*i];for(let i=0;i<n;i++)if(pie(i))la[i]=(baja(i)?sx[raiz(i)]:orig[3*i])<0?-1:1;geo.setAttribute('pierna',new T.BufferAttribute(la,1))}
  const marco=(dir,eje)=>{const y=dir.clone().normalize().negate(),z=eje.clone().cross(y).normalize(),x=y.clone().cross(z);return new Q4().setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z))};
- const W0=giraE(X,3*RD),dt=LEVITA.T/N;
+ const W0=giraE(X,3*RD);
  const pata=(s,d)=>{
   const R=(x,y,z)=>v3(x*s,y,z),H=R(.100,.953,.003),K=R(.129,.552,.013),A=R(.139,.16,-.033),u0=K.clone().sub(H),l0=A.clone().sub(K),x0=u0.clone().cross(l0).normalize(),r1=marco(u0,x0).invert(),f0=u0.angleTo(l0);
   const [s1,s2,s3]=d.q.map(q=>new Q4(...q).normalize()),pie0=s2.clone().invert().multiply(s3);if(pie0.w<0)pie0.set(-pie0.x,-pie0.y,-pie0.z,-pie0.w);
-  // claves → muslo (giro), rodilla (ángulo) y pie
-  let ant=W0.clone().multiply(s1);const L=[[0,...ant.toArray(),d.rot*RD,0,0]];
-  for(const k of d.k){if(k.length<4){L.push([k[0],...L[0].slice(1)]);continue}
-   const a=v3(k[1],k[2],k[3]).normalize(),b=v3(k[4],k[5],k[6]).normalize(),q=marco(a,a.clone().cross(b).normalize()).multiply(r1);if(q.dot(ant)<0)q.set(-q.x,-q.y,-q.z,-q.w);ant=q;L.push([k[0],...q.toArray(),a.angleTo(b)-f0,k[7]*RD,1])}
-  {const q=I.clone();if(q.dot(ant)<0)q.set(0,0,0,-1);L.push([.97,...q.toArray(),0,0,1],[1,...q.toArray(),0,0,1])}
-  const f=claves(L),q=W0.clone().multiply(s1),w=v3(0,0,0),e=v3(0,0,0),o=[],qt=new Q4(),dq=new Q4();let ro=d.rot*RD,vr=0,pu=0,vp=0,so=0;
-  // el cuerpo tira y las piernas siguen con retraso: tres muelles amortiguados (cadera, rodilla, tobillo)
-  for(let i=0;i<=N;i++){const u=i/N,c=f(u),fin=ss(.84,1,u);
-   qt.set(c[0],c[1],c[2],c[3]).normalize();
-   if(i){dq.copy(qt).multiply(q.clone().invert());if(dq.w<0)dq.set(-dq.x,-dq.y,-dq.z,-dq.w);const an=2*Math.acos(clamp(dq.w,-1,1)),sn=Math.sqrt(Math.max(1e-12,1-dq.w*dq.w));e.set(dq.x,dq.y,dq.z).multiplyScalar(an/sn);
-    w.addScaledVector(e,100*dt).multiplyScalar(1/(1+2*.58*10*dt));q.premultiply(giraE(w.clone().normalize(),w.length()*dt)).normalize();
-    vr=(vr+(c[4]-ro)*72*dt)/(1+2*.46*8.5*dt);ro+=vr*dt;vp=(vp+(c[5]-pu)*56*dt)/(1+2*.50*7.5*dt);pu+=vp*dt;so+=(c[6]-so)*(1-Math.exp(-dt*7))}
-   o.push({q:q.clone().slerp(I,fin),ro:ro*(1-fin),pu:pu*(1-fin),so:mix(so,1,fin)})}
+  // posturas → muslo (giro), rodilla (ángulo) y pie; se recorren a velocidad pareja, midiendo lo que gira la pierna de una a otra
+  let ant=W0.clone().multiply(s1);const L=[[...ant.toArray(),d.rot*RD,0,0]],va=[0];
+  const mete=(q,ro,pu,so)=>{if(q.dot(ant)<0)q.set(-q.x,-q.y,-q.z,-q.w);va.push(va.at(-1)+2*Math.acos(Math.min(1,q.dot(ant)))+.6*Math.abs(ro-L.at(-1)[4]));ant=q;L.push([...q.toArray(),ro,pu,so])};
+  for(const k of d.k){const a=v3(k[0],k[1],k[2]).normalize(),b=v3(k[3],k[4],k[5]).normalize();mete(marco(a,a.clone().cross(b).normalize()).multiply(r1),a.angleTo(b)-f0,k[6]*RD,k[7])}
+  mete(I.clone(),0,0,1);const tot=va.at(-1),f=curva(va.map(x=>x/tot),L),cae=va[2]/tot;
+  // media de un tramo del recorrido, para que no se note el paso por cada postura (en los extremos el tramo se cierra y la postura es exacta)
+  const lisa=x=>{const r=Math.min(.16,x,1-x),o=[0,0,0,0,0,0,0];for(let i=-3;i<=3;i++){const c=f(x+r*i/3),p=(4-Math.abs(i))/16;for(let j=0;j<7;j++)o[j]+=c[j]*p}return o};
   const q1=new Q4(),q2=new Q4(),q3=new Q4(),rod=v3(0,0,0),tob=v3(0,0,0),t1=new Q4();
-  return{H,q1,q2,q3,rod,tob, // coloca la pierna en el momento u (ejes de la celda); vr y vp, el balanceo del agua
-   pon(u,br=0,bp=0){const x=clamp(u,0,1)*N,i=Math.min(N-1,x|0),k=x-i,a=o[i],b=o[i+1];q1.slerpQuaternions(a.q,b.q,k);q2.copy(q1).multiply(t1.setFromAxisAngle(x0,mix(a.ro,b.ro,k)+br));
-    q3.copy(q2).multiply(t1.slerpQuaternions(pie0,I,mix(a.so,b.so,k))).multiply(t1.setFromAxisAngle(X,mix(a.pu,b.pu,k)+bp));rod.copy(u0).applyQuaternion(q1).add(H);tob.copy(l0).applyQuaternion(q2).add(rod)}}
+  return{H,q1,q2,q3,rod,tob, // coloca la pierna en el momento u (ejes de la celda); br y bp, el balanceo del agua
+   pon(u,br=0,bp=0){const c=lisa(clamp(cae*suave(.16,.56,u)+(1-cae)*suave(.42-d.antes,.99-d.antes,u),0,1));q1.set(c[0],c[1],c[2],c[3]).normalize();q2.copy(q1).multiply(t1.setFromAxisAngle(x0,c[4]+br));
+    q3.copy(q2).multiply(t1.slerpQuaternions(pie0,I,c[6])).multiply(t1.setFromAxisAngle(X,c[5]+bp));rod.copy(u0).applyQuaternion(q1).add(H);tob.copy(l0).applyQuaternion(q2).add(rod)}}
  };
- const Pz=[pata(-1,LEVITA.piernas[0]),pata(1,LEVITA.piernas[1])],cu=claves(LEVITA.cuerpo),p=v3(0,0,0),W=new Q4(),Wi=new Q4(),E=new T.Euler(0,0,0,'YXZ');
- const est={u:0,y:0,av:0,inc:0,la:0,vuelta:0,arco:0,cab:0,cabz:0,mira:1,piernas:Pz};
+ const Pz=[pata(-1,PIERNAS[0]),pata(1,PIERNAS[1])],p=v3(0,0,0),W=new Q4(),Wi=new Q4(),E=new T.Euler(0,0,0,'YXZ');
+ // y: altura de la cadera · av: lo que avanza hacia el centro de la celda · inc: torso · vuelta: giro sobre sí mismo · arco: espalda · cab: cabeza · mira: cuánto te sigue
+ const est={u:0,y:0,av:0,inc:0,vuelta:0,arco:0,cab:0,mira:1,piernas:Pz};
  return(u,br=0,bp=0)=>{
-  const c=cu(clamp(u,0,1));est.u=u;est.y=.216+c[0];est.inc=c[2]*RD;est.la=c[3]*RD;est.vuelta=c[4]*RD;est.arco=c[5]*RD;est.cab=c[6]*RD;est.cabz=c[7]*RD;est.mira=c[8];
-  est.av=c[1]+.42*Math.max(0,Math.sin(-est.inc)); // cuelga del pecho: la cadera queda adelantada
+  u=clamp(u,0,1);const c=suave(.06,.42,u)*(1-suave(.52,.97,u));
+  est.u=u;est.y=.216+.937*suave(.02,.72,u);est.av=.25456*suave(.02,.90,u);est.inc=(3*(1-suave(.02,.34,u))-4*c)*RD;est.vuelta=4*c*RD;est.arco=5*c*RD;est.cab=-7*c*RD;est.mira=1-.3*c;
   // de los ejes de la celda a los de la malla, que va inclinada
-  Wi.copy(W.setFromEuler(E.set(est.inc,0,est.la))).invert();const A=h.pq.value,J=h.pj.value;
+  Wi.copy(W.setFromEuler(E.set(est.inc,0,0))).invert();const A=h.pq.value,J=h.pj.value;
   Pz.forEach((z,k)=>{z.pon(u,k?br:-br*.8,k?bp:bp*.7);for(const[j,q]of[z.q1,z.q2,z.q3].entries()){W.copy(Wi).multiply(q);A[k*3+j].set(W.x,W.y,W.z,W.w)}
    p.copy(z.rod).sub(z.H).applyQuaternion(Wi).add(z.H);J[k*2].copy(p);p.copy(z.tob).sub(z.rod).applyQuaternion(Wi);J[k*2+1].copy(J[k*2]).add(p)});
-  h.pas.value=1-ss(.10,.28,u);h.arco.value=est.arco;return est}
+  h.pas.value=1-ss(.16,.46,u);h.arco.value=est.arco;return est}
 }
 
 /* ───────── cadenas que cruzan la celda ───────── */
@@ -1140,7 +1127,7 @@ function tick(dt,t){G.t.value=still?3:t;const V=['x','y','z','yaw','pitch','v','
  // ── ambiente ──
  const niv=pos<=1.5?mix(-.75,3.75,ss(.15,.80,pos)):mix(3.75,-.75,ss(4.10,4.66,pos)),ag=clamp((niv+.2)/3.2,0,1),dk=ss(2.15,2.95,pos),fu=ss(4.45,4.95,pos),bajo=cam.position.y<niv?1:0;G.nivel.value=niv;G.bone.value=ss(1.35,1.96,pos);G.logo.value=W/Hh<1.33||W<761?0:lo;G.moho.value=mix(.02,1,ss(.30,.96,pos));
  const v3=(o,a,b,k)=>o.set(mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k));v3(G.tin.value,[.65,.90,1.0],[.55,.84,.95],dk);v3(G.fog.value,[.038,.124,.159],[.014,.039,.055],dk);G.den.value=mix(.155,.155,dk);G.ca.value=still?.5:mix(1.58,1.15,dk);v3(G.jc.value,[.42,.80,.92],[.22,.62,1.15],dk);
- const tr=pos<1.02?Math.sin(Math.PI*clamp((pos-.26)/.72,0,1)):0;G.den.value+=tr*.17;G.tur.value=still?0:tr;G.pen.value=mix(mix(.07,.58,ag),.64,dk)*(1-fu*.8);G.foco.value.set(hx,mix(.75,1.32,clamp((LEV.y-.216)/.937,0,1)),hz);G.lot.value=1-ss(.52,.80,uu);
+ const tr=pos<1.02?Math.sin(Math.PI*clamp((pos-.26)/.72,0,1)):0;G.den.value+=tr*.17;G.tur.value=still?0:tr;G.pen.value=mix(mix(.07,.58,ag),.64,dk)*(1-fu*.8);G.foco.value.set(hx,mix(.75,1.32,clamp((LEV.y-.216)/.937,0,1)),hz);G.lot.value=1-ss(.50,.86,uu);
  const resp=still?1:.95+.05*Math.sin(t*.37)*Math.sin(t*.23+1);LUZ.s.intensity=mix(mix(mix(16,11,ag),12,dk),.5,fu)*resp;LUZ.s.color.setRGB(mix(1,mix(.94,.74,dk),ag),mix(.965,mix(.97,.80,dk),ag),mix(.91,1,ag));
  const am=mix(mix(mix(1.96,.71,ag),.37,dk),.05,fu)*resp;LUZ.h.intensity=am+dk*.20;LUZ.h.groundColor.setRGB(.67,.69,.70);LUZ.r.position.set(hx-.48,2.45,hz-.36);LUZ.r.intensity=ag*(1.2+dk*.18)*(1-fu);LUZ.r.color.setRGB(.59,.81,1);scene.environmentIntensity=mix(mix(mix(.43,.22,ag),.22,dk),.12,fu);for(const m of G.cm)m.envMapIntensity=mix(mix(.69,.84,ag),.78,dk);
  const lla=.8+.25*Math.sin(t*11)*Math.sin(t*7.3)+.12*Math.sin(t*23);LUZ.f.position.set(mix(hx+.75,-1.05,fu),mix(.92,.33,fu),mix(hz+.78,.14,fu));
@@ -1160,19 +1147,18 @@ function tick(dt,t){G.t.value=still?3:t;const V=['x','y','z','yaw','pitch','v','
    if(h===HOM.hueso){
      h.no.value.set(SIG.x+breath-.022,SIG.y,SIG.z);
      h.jaw.value=still?0:.004+.003*Math.sin(t*.9)+.031*SIG.lunge;
-   }else{ // mientras la fuerza lo sube, la cabeza cuelga hacia atrás y deja de seguirte
-     const g=LEV.mira;h.no.value.set((SIG.x+mix(-.06,.015,fl)-LEV.inc*.8)*g+LEV.cab+breath,SIG.y*g,(SIG.z+.06*fl)*g+LEV.cabz);
+   }else{ // mientras sube levanta un poco la cabeza
+     const g=LEV.mira;h.no.value.set((SIG.x+mix(-.06,.015,fl)-LEV.inc*.8)*g+LEV.cab+breath,SIG.y*g,(SIG.z+.06*fl)*g);
    }};
  const a2=ss(1.22,1.82,pos),a3=ss(3.06,3.62,pos); 
  pon(HOM.flota,pos<1.83,a2);
  if(pos<1.83&&HOM.flota){
-   const h=HOM.flota,lev=ss(.80,1,uu),te=still?0:ss(.01,.05,uu)*(1-ss(.50,.70,uu))*(.75+.8*ss(.15,.19,uu)*(1-ss(.24,.31,uu))+.45*ss(.37,.42,uu)*(1-ss(.48,.58,uu))),t1=Math.sin(t*57)+.6*Math.sin(t*83+1.3),t2=Math.sin(t*49+2)+.6*Math.sin(t*76);
-   // cuelga de la cadera calculada; el temblor es de lo que tira de él
+   const h=HOM.flota,lev=ss(.80,1,uu);
+   // cuelga de la cadera calculada
    if(lev<1){
-     const e=_ce.set(LEV.inc+rx*.58*lev+te*t1*.0055,hr+LEV.vuelta+te*t2*.004,LEV.la+rz*.50*lev+te*t2*.0065,'YXZ'),c=_cv.set(0,.953,.003*h.gr.scale.z).applyEuler(e),X0=-.6+LEV.av*Math.SQRT1_2;
+     const e=_ce.set(LEV.inc+rx*.58*lev,hr+LEV.vuelta,rz*.50*lev,'YXZ'),c=_cv.set(0,.953,.003*h.gr.scale.z).applyEuler(e),X0=-.6+LEV.av*Math.SQRT1_2;
      h.gr.rotation.copy(e);
-     h.gr.position.set(mix(X0-c.x,hx,lev),mix(LEV.y+te*t1*.0022-c.y,hy+bobY,lev),mix(X0-c.z,hz,lev));
-     h.no.value.x+=te*t2*.016;h.no.value.z+=te*t1*.012;
+     h.gr.position.set(mix(X0-c.x,hx,lev),mix(LEV.y-c.y,hy+bobY,lev),mix(X0-c.z,hz,lev));
    }
    h.entre(uu);h.collar();
    // sombra de contacto de cada pie, solo donde de verdad pisa
