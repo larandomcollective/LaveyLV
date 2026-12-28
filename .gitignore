@@ -1,0 +1,7 @@
+# datos personales de la lista de espera: nunca se suben
+privado/
+*.sqlite3*
+*.csv
+
+__pycache__/
+.DS_Store

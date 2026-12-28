@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LaVey LV</title>
+<meta name="description" content="Web interactiva en 3D de LaVey LV. Entras en una celda de aislamiento acolchada e inundada y miras alrededor con el ratón: LaVey flota encadenado, hay medusas, peces y una tortuga. Los botones de abajo (LaVey LV, Génesis 7:11, Videoclips, Tour, Merchandising, Redes sociales) transforman la sala: blanca, pentagrama, cadenas o fuego. Incluye disco, videoclips, fechas y enlaces.">
+<link rel="stylesheet" href="estilo.css"><meta name="theme-color" content="#071014"></head><body>
+
+<canvas id="c" aria-label="LaVey LV encadenado, flotando en una habitación acolchada inundada"></canvas>
+<div id="sombra"></div><img id="logom" src="g/logo.webp" alt="" width="1295" height="645">
+<h1 class="vh">LaVey LV</h1>
+<p role="status" id="pista"></p>
+<button id="home" aria-label="Volver al inicio"><img class="gr" src="g/logo.webp" alt="" width="1295" height="645"><img class="no" src="x/logo_normal.webp" alt="" width="1400" height="448"></button>
+<div id="top"><button id="lens" aria-pressed="false" title="Ver la escena sin texto"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg><span>Ver escena</span></button><button id="son" aria-pressed="false">Sonido: no</button><button id="cerrar">Cerrar</button></div>
+
+
+<section id="p" tabindex="-1" inert></section>
+
+
+
+<nav id="nav" aria-label="Secciones"></nav>
+<section id="v" role="dialog" aria-label="Reproductor" hidden></section>
+<audio id="au" loop preload="none"></audio>
+
+<script src="three.js"></script>
+<script type="module" src="web.js"></script>
+</body></html>
