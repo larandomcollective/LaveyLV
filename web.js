@@ -711,12 +711,12 @@ function revelado(){const S=(fs,u)=>new T.ShaderMaterial({uniforms:u,depthTest:f
 
 async function montar(){T=window.THREE_;_ce=new T.Euler();_cv=new T.Vector3();_cq=new T.Quaternion();G.pies={value:[new T.Vector4(0,0,1,0),new T.Vector4(0,0,1,0)]};G.pisa={value:new T.Vector2()};
  ren=new T.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:!!window.__cap});if(!ren.extensions.has('EXT_color_buffer_float')&&!ren.extensions.has('EXT_color_buffer_half_float'))throw Error('HDR');
- ren.outputColorSpace=T.LinearSRGBColorSpace;ren.toneMapping=T.NoToneMapping;ren.autoClear=false;ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFShadowMap;
+ ren.outputColorSpace=T.LinearSRGBColorSpace;ren.toneMapping=T.NoToneMapping;ren.autoClear=false;ren.debug.checkShaderErrors=!!window.__cap;ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFShadowMap;
  scene=new T.Scene();scene.background=new T.Color(0);cam=new T.PerspectiveCamera(60,1,.05,12);for(const k of['t','nivel','ca','den','brasa','logo','pen','tur','lot'])G[k]={value:0};G.uno={value:1};G.foco={value:new T.Vector3(0,1,0)};G.cero={value:0};G.tin={value:new T.Vector3(1,1,1)};G.fog={value:new T.Vector3()};G.jc={value:new T.Vector3(.5,.8,1)};
  {const s=new T.Scene();const bx=(w,h,d,x,y,z,c,i)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);s.add(m)};bx(6,5,6,0,0,0,0xd8dcd8,.30);bx(1.1,.1,1.1,0,2.3,0,0xffffff,16);bx(.5,1.6,.1,2.2,.4,2.6,0xffffff,2.2);bx(6,.1,6,0,-2.4,0,0x9aa4a4,.2);scene.environment=new T.PMREMGenerator(ren).fromScene(s,.03).texture;
   const p=new T.Scene(),b2=(w,h,x,y,z,i,c=0xffffff)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);p.add(m)};p.background=new T.Color(.045,.052,.058);b2(5,2.2,0,4,1.5,5.5);b2(1.1,5,4,.6,2.6,4.2);b2(.7,5,-4,.4,2.2,3.2);b2(3,.8,.6,-.6,5,1.4);b2(2.4,1.1,0,-4,1,.7);b2(1,4,2,1,-4,1.6);G.plata=new T.PMREMGenerator(ren).fromScene(p,.012).texture}
  LUZ={h:new T.HemisphereLight(0xffffff,0x9a9a90,1),s:new T.SpotLight(0xffffff,9,0,1.15,1,1.7),f:new T.PointLight(0xff5a14,0,5,1.6),r:new T.PointLight(0xffffff,0,4,1.6)};LUZ.s.position.set(-.80,3.37,.51);LUZ.s.target.position.set(-.27,.51,-.63);LUZ.s.castShadow=true;LUZ.s.shadow.mapSize.setScalar(tactil?768:1024);LUZ.s.shadow.camera.near=.3;LUZ.s.shadow.camera.far=5;LUZ.s.shadow.bias=-.0012;LUZ.s.shadow.normalBias=.012;LUZ.s.shadow.radius=2.8;LUZ.f.position.set(0,.5,-.8);LUZ.r.position.set(.35,1.6,.75);scene.add(LUZ.h,LUZ.s,LUZ.s.target,LUZ.f,LUZ.r);
- G.field={value:surfaceFields()};G.bone={value:0};revelado();await Promise.all([celda(),figura('flota')]);ambiente();plumas();medusa(.115,.55,1.75,-.95,0,0);medusa(.075,-1.15,1.95,.35,.4,0);medusa(.095,.95,1.9,.9,.7,0);size();ren.compile(scene,cam)}
+ G.field={value:surfaceFields()};G.bone={value:0};revelado();await Promise.all([celda(),figura('flota')]);ambiente();plumas();medusa(.115,.55,1.75,-.95,0,0);medusa(.075,-1.15,1.95,.35,.4,0);medusa(.095,.95,1.9,.9,.7,0);size();mk('montar compila');{const pc=ren.compileAsync(scene,cam);mk('montar sinc');await pc;mk('montar compilado')}}
 // Small remains revealed under the removed padding. All bone fragments share one draw call.
 function osario(){
  const group=G.restos=new T.Group();scene.add(group);group.visible=false;
@@ -973,7 +973,7 @@ function setas(){
     gl_FragColor=vec4(c*op,op*(.62*exp(-r*r*7.)+.22*h*fa));}`}));o.renderOrder=1;o.frustumCulled=false;g.add(o)}
 }
 
-async function resto(){await Promise.all([figura('hueso'),cadenas(),peces()]);tortuga();osario();setas();medusa(.151,.29,1.452,.527,.2,1);medusa(.09,-.558,1.803,1.15,.6,1);medusa(.078,1.015,1.207,.85,.85,1)}
+const MM=window.__M=[],mk=k=>MM.push([k,Math.round(performance.now())]);async function resto(){mk('resto');await Promise.all([figura('hueso').then(()=>mk('hueso')),cadenas().then(()=>mk('cadenas')),peces().then(()=>mk('peces'))]);mk('t0');tortuga();mk('tortuga');osario();mk('osario');setas();mk('setas');medusa(.151,.29,1.452,.527,.2,1);medusa(.09,-.558,1.803,1.15,.6,1);medusa(.078,1.015,1.207,.85,.85,1)}
 let W=1,Hh=1,pr=Math.min(devicePixelRatio||1,tactil?1.2:1.5);const prMin=tactil?.7:.82;
 const size=()=>{W=innerWidth;Hh=innerHeight;if(!ren)return;ren.setPixelRatio(pr);ren.setSize(W,Hh,false);post.size(Math.round(W*pr),Math.round(Hh*pr));post.u.as.value=W/Hh;if(AIR)AIR.u.h.value=Hh*pr};
 const isMob=()=>W/Hh<=1||(W<=760&&Hh>510);
@@ -984,12 +984,12 @@ let preparando=false;
 async function llegar(){
  const ya=new Set(),mete=scene.add,nuevo=o=>{if(!ya.has(o)&&!o.isLight)o.layers.set(6)};scene.traverse(o=>ya.add(o));
  scene.add=function(...o){for(const q of o)q.traverse(nuevo);return mete.apply(this,o)};
- try{await resto()}finally{scene.add=mete;scene.traverse(nuevo);await ren.compileAsync(scene,cam).catch(()=>0);scene.traverse(o=>{if(!ya.has(o)&&!o.isLight)o.layers.set(0)})}
+ try{await resto()}finally{scene.add=mete;scene.traverse(nuevo);mk('compila');const pc=ren.compileAsync(scene,cam).catch(()=>0);mk('compila sinc');await pc;mk('compilado');scene.traverse(o=>{if(!ya.has(o)&&!o.isLight)o.layers.set(0)})}
 }
 async function preparar(){
  const c=cam.clone(),L=[],oculto=o=>{while(o&&o.visible)o=o.parent;return!!o},campo=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));c.layers.set(5);
  scene.traverse(o=>{if(o.isLight)o.layers.enable(5);else if((o.isMesh||o.isPoints||o.isLine)&&(oculto(o)||o.frustumCulled&&!campo.intersectsObject(o)))L.push(o)});
- preparando=true;
+ preparando=true;mk('prepara '+L.length);
  for(let i=0;i<L.length;){
   await new Promise(requestAnimationFrame);if(trip||document.hidden)continue;
   const fin=performance.now()+6,rt=post.rt,vp=rt.viewport.clone();rt.viewport.set(0,0,2,2);
@@ -998,7 +998,7 @@ async function preparar(){
    o.layers.disable(5);o.frustumCulled=fc;for(const q of ap)q.visible=false}while(i<L.length&&performance.now()<fin);
   rt.viewport.copy(vp);ren.shadowMap.needsUpdate=true
  }
- preparando=false
+ preparando=false;mk('preparado')
 }
 
 /* ───────── viajes por la historia ───────── */
@@ -1257,6 +1257,6 @@ addEventListener('hashchange',()=>go(pagina(location.hash.slice(1))||'inicio'));
 {const h=location.hash.slice(1);if(Object.prototype.hasOwnProperty.call(SC,pagina(h)))destino=pagina(h);
  try{await montar()}catch(e){console.warn('sin 3D',e);cur='inicio';ren=null;B.classList.add('fallback');entrar()}
  if(ren){B.classList.add('three');ready=true;cv.style.background='none';let last=performance.now(),sl=0,ct=0,cs=-1;if(tactil)ren.shadowMap.autoUpdate=false;
- const loop=n=>{if(document.hidden){requestAnimationFrame(loop);last=n;return}const g=n-last,dt=Math.min(.11,g/1000);last=n;if(g<400&&!preparando&&!(tactil&&trip)){sl+=g;if(++ct===45){if(sl/45>(tactil?21:26)){if(pr>prMin){pr=Math.max(prMin,pr*(tactil?.80:.87));size()}else if(ren.shadowMap.autoUpdate){ren.shadowMap.autoUpdate=false;AIR.o.geometry.setDrawRange(0,340)}}sl=ct=0}}tick(dt,n/1000);if(!ren.shadowMap.autoUpdate&&(tactil?++cs%(trip?2:4)===0:trip||ct%3===0))ren.shadowMap.needsUpdate=true;post.go();requestAnimationFrame(loop)};
+ const loop=n=>{if(document.hidden){requestAnimationFrame(loop);last=n;return}const g=n-last,dt=Math.min(.11,g/1000);last=n;if(g<400&&!preparando&&!(tactil&&trip)){sl+=g;if(++ct===45){if(sl/45>(tactil?21:26)){if(pr>prMin){pr=Math.max(prMin,pr*(tactil?.80:.87));size()}else if(ren.shadowMap.autoUpdate){ren.shadowMap.autoUpdate=false;AIR.o.geometry.setDrawRange(0,340)}}sl=ct=0}}const _a=performance.now();tick(dt,n/1000);if(!ren.shadowMap.autoUpdate&&(tactil?++cs%(trip?2:4)===0:trip||ct%3===0))ren.shadowMap.needsUpdate=true;const _b=performance.now();post.go();{const _c=performance.now();if(_c-_a>25)MM.push(['cuadro tick '+Math.round(_b-_a)+' dibuja '+Math.round(_c-_b),Math.round(_c)])}requestAnimationFrame(loop)};
  entrar();if(window.__cap)window.LV={go,tick,pinta:()=>post.go(),entrar,view,get st(){return{cur,pos,trip}},mira(a,b,c=0,d=0){uy=a;up=b;wx=c;wz=d}};else requestAnimationFrame(loop);
  if(window.__cap)await resto();else{await llegar().catch(e=>console.warn(e));await preparar().catch(e=>{preparando=false;console.warn(e)})}window.ALL=1}}
