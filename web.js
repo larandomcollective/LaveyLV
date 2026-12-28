@@ -600,12 +600,18 @@ function nadar(t){const{o,f,m,X,Y,Z}=FISH;for(let i=0;i<f.length;i++){const q=f[
  Z.set(p[0]-r[0],(p[1]-r[1])*.7,p[2]-r[2]).normalize();X.set(0,1,0).cross(Z).normalize();Y.copy(Z).cross(X);m.makeBasis(X,Y,Z);m.scale(new T.Vector3(q.e,q.e,q.e));m.setPosition(p[0],p[1],p[2]);o.setMatrixAt(i,m)}o.instanceMatrix.needsUpdate=true}
 
 /* ───────── tortuga ───────── */
-function voron(w,pts,paint){const[c,g]=cvs(w,w),d=g.createImageData(w,w);for(let y=0;y<w;y++)for(let x=0;x<w;x++){let a=9,b=9,k=0;for(let i=0;i<pts.length;i++){const p=pts[i],q=Math.hypot((x/w-p[0])*(p[2]||1),y/w-p[1]);if(q<a){b=a;a=q;k=i}else if(q<b)b=q}const o=paint(b-a,a,Math.atan2(y/w-pts[k][1],x/w-pts[k][0]),k,x/w,y/w),i=(y*w+x)*4;d.data[i]=o[0];d.data[i+1]=o[1];d.data[i+2]=o[2];d.data[i+3]=255}g.putImageData(d,0,0);const t=new T.CanvasTexture(c);t.anisotropy=8;t.colorSpace=T.SRGBColorSpace;return t}
+// dibujo de celdas: a cada punto le tocan los dos centros más cercanos, que se buscan casilla a casilla (uno por uno tardaba segundos en un móvil)
+function voron(w,pts,paint){const[c,g]=cvs(w,w),d=g.createImageData(w,w),D=d.data,n=Math.max(1,Math.round(Math.sqrt(pts.length))),en=v=>Math.min(n-1,Math.max(0,v*n|0)),ce=Array.from({length:n*n},()=>[]);pts.forEach((p,i)=>ce[en(p[1])*n+en(p[0])].push(i));
+ for(let y=0;y<w;y++)for(let x=0;x<w;x++){const px=x/w,py=y/w,cx=en(px),cy=en(py),fx=px*n-cx,fy=py*n-cy,bo=Math.min(fx,1-fx,fy,1-fy);let a=81,b=81,k=0;
+  for(let r=0;r<n;r++){if(r){const q=(r-1+bo)/n;if(q*q>=b)break}
+   for(let j=Math.max(0,cy-r);j<=Math.min(n-1,cy+r);j++)for(let i=cx-r,s=j===cy-r||j===cy+r?1:2*r;i<=cx+r;i+=s||1)if(i>=0&&i<n)for(const q of ce[j*n+i]){const u=px-pts[q][0],v=py-pts[q][1],e=u*u+v*v;if(e<a||e===a&&q<k){b=a;a=e;k=q}else if(e<b)b=e}}
+  a=Math.sqrt(a);const o=paint(Math.sqrt(b)-a,a,Math.atan2(py-pts[k][1],px-pts[k][0]),k,px,py),i=(y*w+x)*4;D[i]=o[0];D[i+1]=o[1];D[i+2]=o[2];D[i+3]=255}
+ g.putImageData(d,0,0);const t=new T.CanvasTexture(c);t.anisotropy=8;t.colorSpace=T.SRGBColorSpace;return t}
 function tortuga(){const vis={value:0},pts=[];for(let i=0;i<6;i++)pts.push([.5,.10+i*.16]);for(let i=0;i<5;i++){pts.push([.245,.17+i*.165],[.755,.17+i*.165])}for(let i=0;i<26;i++){const a=i/26*6.283;pts.push([.5+Math.cos(a)*.46,.5+Math.sin(a)*.47])}
  const N2=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5;return s-Math.floor(s)};
- const cap=voron(512,pts,(e,a,an,k)=>{const r=.5+.5*Math.sin(an*(17+k%5)+k*3)*Math.min(1,a*14),l=Math.min(1,e/.022),v=(.55+.45*r)*(.75+.25*N2(k,3))*(.93+.07*N2(a*900|0,an*90|0));return l<.8?[34+l*30,27+l*20,14+l*8]:[118*v+52*r,78*v+36*r,34*v+8*r]});
+ const cap=voron(tactil?256:512,pts,(e,a,an,k)=>{const r=.5+.5*Math.sin(an*(17+k%5)+k*3)*Math.min(1,a*14),l=Math.min(1,e/.022),v=(.55+.45*r)*(.75+.25*N2(k,3))*(.93+.07*N2(a*900|0,an*90|0));return l<.8?[34+l*30,27+l*20,14+l*8]:[118*v+52*r,78*v+36*r,34*v+8*r]});
  const sp=[];for(let y=0;y<17;y++)for(let x=0;x<17;x++)sp.push([(x+.5+rr(-.42,.42))/17,(y+.5+rr(-.42,.42))/17]);
- const piel=voron(384,sp,(e,a,an,k)=>{const l=ss(.004,.017,e),v=.8+.35*N2(k,7);return[mix(196,66*v,l),mix(184,62*v,l),mix(138,40*v,l)]});piel.wrapS=piel.wrapT=T.RepeatWrapping;
+ const piel=voron(tactil?192:384,sp,(e,a,an,k)=>{const l=ss(.004,.017,e),v=.8+.35*N2(k,7);return[mix(196,66*v,l),mix(184,62*v,l),mix(138,40*v,l)]});piel.wrapS=piel.wrapT=T.RepeatWrapping;
  const mc=sea(new T.MeshPhongMaterial({map:cap,bumpMap:cap,bumpScale:2.2,shininess:34,specular:0x55604f}),vis),mp=sea(new T.MeshPhongMaterial({map:piel,bumpMap:piel,bumpScale:.8,shininess:20,specular:0x333a30}),vis),mv=sea(new T.MeshPhongMaterial({color:0xc9bd8c,shininess:8}),vis),mo=sea(new T.MeshPhongMaterial({color:0x050505,shininess:140,specular:0xffffff}),vis);
  const nada=0,g=new T.Group(),add=(q,m,p=g,x=0,y=0,z=0)=>{const o=new T.Mesh(q,m);o.position.set(x,y,z);p.add(o);return o};
  const caparazon=(top)=>{const q=new T.SphereGeometry(1,tactil?36:60,tactil?24:40),p=q.attributes.position,u=q.attributes.uv;for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const taper=1-.20*Math.max(0,-z)-.05*Math.max(0,z),rim=Math.pow(Math.max(0,1-Math.abs(y)),6)*.05;u.setXY(i,.5+x*.485,.5-z*.485);x*=(.39+rim)*taper;const rid=Math.exp(-Math.pow(x/.05,2))*.012;y=y>0?Math.pow(y,.86)*.185+rid*y:y*.075;p.setXYZ(i,x,y-.02*z*z*(top?1:0),z*(.50+rim))}q.computeVertexNormals();return q};
@@ -974,6 +980,12 @@ const isMob=()=>W/Hh<=1||(W<=760&&Hh>510);
 /* La primera vez que algo se ve, la tarjeta gráfica tiene que prepararlo, y eso paraba la imagen en mitad del primer viaje a cada página.
    Aquí se dibuja todo lo que aún no ha salido, a escondidas y a ratos cortos, mientras no hay ningún viaje. */
 let preparando=false;
+// lo que se carga después de la primera imagen espera en otra capa hasta que la tarjeta ha compilado lo suyo por detrás
+async function llegar(){
+ const ya=new Set(),mete=scene.add,nuevo=o=>{if(!ya.has(o)&&!o.isLight)o.layers.set(6)};scene.traverse(o=>ya.add(o));
+ scene.add=function(...o){for(const q of o)q.traverse(nuevo);return mete.apply(this,o)};
+ try{await resto()}finally{scene.add=mete;scene.traverse(nuevo);await ren.compileAsync(scene,cam).catch(()=>0);scene.traverse(o=>{if(!ya.has(o)&&!o.isLight)o.layers.set(0)})}
+}
 async function preparar(){
  const c=cam.clone(),L=[],oculto=o=>{while(o&&o.visible)o=o.parent;return!!o},campo=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));c.layers.set(5);
  scene.traverse(o=>{if(o.isLight)o.layers.enable(5);else if((o.isMesh||o.isPoints||o.isLine)&&(oculto(o)||o.frustumCulled&&!campo.intersectsObject(o)))L.push(o)});
@@ -1247,4 +1259,4 @@ addEventListener('hashchange',()=>go(pagina(location.hash.slice(1))||'inicio'));
  if(ren){B.classList.add('three');ready=true;cv.style.background='none';let last=performance.now(),sl=0,ct=0,cs=-1;if(tactil)ren.shadowMap.autoUpdate=false;
  const loop=n=>{if(document.hidden){requestAnimationFrame(loop);last=n;return}const g=n-last,dt=Math.min(.11,g/1000);last=n;if(g<400&&!preparando&&!(tactil&&trip)){sl+=g;if(++ct===45){if(sl/45>(tactil?21:26)){if(pr>prMin){pr=Math.max(prMin,pr*(tactil?.80:.87));size()}else if(ren.shadowMap.autoUpdate){ren.shadowMap.autoUpdate=false;AIR.o.geometry.setDrawRange(0,340)}}sl=ct=0}}tick(dt,n/1000);if(!ren.shadowMap.autoUpdate&&(tactil?++cs%(trip?2:4)===0:trip||ct%3===0))ren.shadowMap.needsUpdate=true;post.go();requestAnimationFrame(loop)};
  entrar();if(window.__cap)window.LV={go,tick,pinta:()=>post.go(),entrar,view,get st(){return{cur,pos,trip}},mira(a,b,c=0,d=0){uy=a;up=b;wx=c;wz=d}};else requestAnimationFrame(loop);
- await resto().catch(e=>console.warn(e));if(!window.__cap){await ren.compileAsync(scene,cam).catch(()=>0);await preparar().catch(e=>{preparando=false;console.warn(e)})}window.ALL=1}}
+ if(window.__cap)await resto();else{await llegar().catch(e=>console.warn(e));await preparar().catch(e=>{preparando=false;console.warn(e)})}window.ALL=1}}
