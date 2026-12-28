@@ -21,7 +21,7 @@ Después entra en http://127.0.0.1:8080. Abrir `index.html` con doble clic no fu
 
 `wrangler.jsonc` ya dice qué se publica y `.assetsignore` qué se queda fuera. Desde entonces, cada cambio que se suba a `main` se publica solo.
 
-La lista de espera de Merchandising todavía no guarda los correos ahí: abre un email ya escrito para que la persona lo envíe.
+La lista de espera de Merchandising guarda los correos en la base de datos `lavey-lv-espera` de esa cuenta de Cloudflare. Para verlos: **Storage & databases → D1 → lavey-lv-espera → tabla `espera`**.
 
 ## Qué hay en cada archivo
 
@@ -35,9 +35,10 @@ La lista de espera de Merchandising todavía no guarda los correos ahí: abre un
 | `s/` | Imágenes fijas para equipos sin 3D |
 | `t/` | Tipografías |
 | `three.js` | Librería 3D (three.js r170) |
-| `servidor.py` | Servidor local y lista de espera |
+| `cloudflare/espera.js` | Lista de espera en la web publicada |
+| `servidor.py` | Servidor para probarla en tu ordenador, con su propia lista |
 
-## Lista de espera
+## Lista de espera en tu ordenador
 
 `servidor.py` guarda cada correo una sola vez en `privado/espera.sqlite3`. Para sacar la lista:
 
