@@ -971,6 +971,23 @@ async function resto(){await Promise.all([figura('hueso'),cadenas(),peces()]);to
 let W=1,Hh=1,pr=Math.min(devicePixelRatio||1,tactil?1.2:1.5);const prMin=tactil?.7:.82;
 const size=()=>{W=innerWidth;Hh=innerHeight;if(!ren)return;ren.setPixelRatio(pr);ren.setSize(W,Hh,false);post.size(Math.round(W*pr),Math.round(Hh*pr));post.u.as.value=W/Hh;if(AIR)AIR.u.h.value=Hh*pr};
 const isMob=()=>W/Hh<=1||(W<=760&&Hh>510);
+/* La primera vez que algo se ve, la tarjeta gráfica tiene que prepararlo, y eso paraba la imagen en mitad del primer viaje a cada página.
+   Aquí se dibuja todo lo que aún no ha salido, a escondidas y a ratos cortos, mientras no hay ningún viaje. */
+let preparando=false;
+async function preparar(){
+ const c=cam.clone(),L=[],oculto=o=>{while(o&&o.visible)o=o.parent;return!!o},campo=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));c.layers.set(5);
+ scene.traverse(o=>{if(o.isLight)o.layers.enable(5);else if((o.isMesh||o.isPoints||o.isLine)&&(oculto(o)||o.frustumCulled&&!campo.intersectsObject(o)))L.push(o)});
+ preparando=true;
+ for(let i=0;i<L.length;){
+  await new Promise(requestAnimationFrame);if(trip||document.hidden)continue;
+  const fin=performance.now()+6,rt=post.rt,vp=rt.viewport.clone();rt.viewport.set(0,0,2,2);
+  do{const o=L[i++],fc=o.frustumCulled,ap=[];for(let q=o;q;q=q.parent)if(!q.visible){ap.push(q);q.visible=true}
+   o.layers.enable(5);o.frustumCulled=false;ren.shadowMap.needsUpdate=true;ren.setRenderTarget(rt);ren.clear();ren.render(scene,c);
+   o.layers.disable(5);o.frustumCulled=fc;for(const q of ap)q.visible=false}while(i<L.length&&performance.now()<fin);
+  rt.viewport.copy(vp);ren.shadowMap.needsUpdate=true
+ }
+ preparando=false
+}
 
 /* ───────── viajes por la historia ───────── */
 let clean=false;let cur='inicio',pos=1,trip=null,lo=1,dentro=false,entra=0,destino=null;
@@ -1228,6 +1245,6 @@ addEventListener('hashchange',()=>go(pagina(location.hash.slice(1))||'inicio'));
 {const h=location.hash.slice(1);if(Object.prototype.hasOwnProperty.call(SC,pagina(h)))destino=pagina(h);
  try{await montar()}catch(e){console.warn('sin 3D',e);cur='inicio';ren=null;B.classList.add('fallback');entrar()}
  if(ren){B.classList.add('three');ready=true;cv.style.background='none';let last=performance.now(),sl=0,ct=0,cs=-1;if(tactil)ren.shadowMap.autoUpdate=false;
- const loop=n=>{if(document.hidden){requestAnimationFrame(loop);last=n;return}const g=n-last,dt=Math.min(.11,g/1000);last=n;if(g<400&&!(tactil&&trip)){sl+=g;if(++ct===45){if(sl/45>(tactil?21:26)){if(pr>prMin){pr=Math.max(prMin,pr*(tactil?.80:.87));size()}else if(ren.shadowMap.autoUpdate){ren.shadowMap.autoUpdate=false;AIR.o.geometry.setDrawRange(0,340)}}sl=ct=0}}tick(dt,n/1000);if(!ren.shadowMap.autoUpdate&&(tactil?++cs%(trip?2:4)===0:trip||ct%3===0))ren.shadowMap.needsUpdate=true;post.go();requestAnimationFrame(loop)};
+ const loop=n=>{if(document.hidden){requestAnimationFrame(loop);last=n;return}const g=n-last,dt=Math.min(.11,g/1000);last=n;if(g<400&&!preparando&&!(tactil&&trip)){sl+=g;if(++ct===45){if(sl/45>(tactil?21:26)){if(pr>prMin){pr=Math.max(prMin,pr*(tactil?.80:.87));size()}else if(ren.shadowMap.autoUpdate){ren.shadowMap.autoUpdate=false;AIR.o.geometry.setDrawRange(0,340)}}sl=ct=0}}tick(dt,n/1000);if(!ren.shadowMap.autoUpdate&&(tactil?++cs%(trip?2:4)===0:trip||ct%3===0))ren.shadowMap.needsUpdate=true;post.go();requestAnimationFrame(loop)};
  entrar();if(window.__cap)window.LV={go,tick,pinta:()=>post.go(),entrar,view,get st(){return{cur,pos,trip}},mira(a,b,c=0,d=0){uy=a;up=b;wx=c;wz=d}};else requestAnimationFrame(loop);
- await resto().catch(e=>console.warn(e));if(tactil&&!window.__cap)await ren.compileAsync(scene,cam).catch(()=>0);window.ALL=1}}
+ await resto().catch(e=>console.warn(e));if(!window.__cap){await ren.compileAsync(scene,cam).catch(()=>0);await preparar().catch(e=>{preparando=false;console.warn(e)})}window.ALL=1}}
