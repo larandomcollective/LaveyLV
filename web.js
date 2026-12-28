@@ -1,6 +1,6 @@
 /* LaVey LV · versión 8 */
 // las imágenes y los modelos se cargan por su ruta
-const ARCH=new Proxy({},{get:(_,k)=>k}),DATOS=async f=>(await fetch(f)).json();
+const ARCH=new Proxy({},{get:(_,k)=>k}),DATOS=async(f,n=0)=>{try{const r=await fetch(f);if(!r.ok)throw Error(f+' '+r.status);return await r.json()}catch(e){if(n>2)throw e;await new Promise(s=>setTimeout(s,350*(n+1)));return DATOS(f,n+1)}};
 document.getElementById('au').src='amo_la_traicion.mp3';
 
 
@@ -60,7 +60,8 @@ let seed=5;const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},rr=
 /* ───────── motor ───────── */
 let T=null,ren,scene,cam,G={},FISH,TUR,CAD,FUE,AIR,LUZ,PADS=[],HOM={},JEL=[],AGUA,HAZ,post,ready=false;const cv=$('#c');
 const Q=1.7,H=2.8; // media celda y altura
-const img=async u=>{const i=new Image();i.src=u;await i.decode();return i};
+// si una imagen falla (mala cobertura, o la web recién actualizada), se vuelve a pedir antes de darla por perdida
+const img=async(u,n=0)=>{const i=new Image();i.src=n&&!u.startsWith('data:')?u+'?r='+n:u;try{await i.decode();return i}catch(e){if(i.complete&&i.naturalWidth)return i;if(n>2)throw e;await new Promise(f=>setTimeout(f,350*(n+1)));return img(u,n+1)}};
 const tex=async(u,col,rep)=>{const t=new T.Texture(await img(u));t.colorSpace=col?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=8;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;t.needsUpdate=true;return t};
 const texR=async(u,col,w)=>{const i=await img(u);if(i.width<=w)return tex(u,col);const[c,g]=cvs(w,Math.round(w*i.height/i.width));g.imageSmoothingQuality='high';g.drawImage(i,0,0,c.width,c.height);const t=new T.CanvasTexture(c);t.colorSpace=col?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=8;return t};
 const cvs=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]};
@@ -964,7 +965,7 @@ function setas(){
 }
 
 const respiro=()=>new Promise(requestAnimationFrame);
-async function resto(){await Promise.all([figura('hueso'),cadenas(),peces(),tortuga()]);await respiro();osario();await respiro();setas();await respiro();medusa(.151,.29,1.452,.527,.2,1);medusa(.09,-.558,1.803,1.15,.6,1);medusa(.078,1.015,1.207,.85,.85,1)}
+async function resto(){await Promise.all([figura('hueso'),cadenas(),peces(),tortuga()].map(p=>p.catch(e=>console.warn(e))));await respiro();osario();await respiro();setas();await respiro();medusa(.151,.29,1.452,.527,.2,1);medusa(.09,-.558,1.803,1.15,.6,1);medusa(.078,1.015,1.207,.85,.85,1)}
 let W=1,Hh=1,pr=Math.min(devicePixelRatio||1,tactil?1.2:1.5);const prMin=tactil?.7:.82;
 const size=()=>{W=innerWidth;Hh=innerHeight;if(!ren)return;ren.setPixelRatio(pr);ren.setSize(W,Hh,false);post.size(Math.round(W*pr),Math.round(Hh*pr));post.u.as.value=W/Hh;if(AIR)AIR.u.h.value=Hh*pr};
 const isMob=()=>W/Hh<=1||(W<=760&&Hh>510);
