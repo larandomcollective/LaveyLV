@@ -12,7 +12,7 @@ const TEMAS=['Frío','Muriéndome','Arsénico','Cielo','Justo antes','Oporto','E
 const CLIPS=[["intro", "Intro (Génesis 7:11)", "u-tJ0BzctRc"], ["eva", "Eva", "aWTHET9EsCA"], ["redstone", "Redstone", "Tkagmbj5L5o"], ["arsenico", "Arsénico", "VjUuDP4YaCE"], ["maldicion", "Maldición", "m-WaP0sFucA"], ["amo_la_traicion", "Amo la Traición", "5YUycW8eDTk"], ["ohisa", "Ohisa", "O2xrA73ca1M"], ["mi_superheroe", "Tu Hijo – Mi Superhéroe", "S7T1XFI-yiE"], ["full_album", "Génesis 7:11 – Full Album", "o1qSHrjM4Xc"]];
 // [cuándo, qué, detalle]
 const VIDEOS={2:CLIPS[3][2],7:CLIPS[1][2],8:CLIPS[2][2],9:CLIPS[6][2],10:CLIPS[4][2],13:CLIPS[7][2],14:CLIPS[5][2]};
-const FECHAS=[['Sábado 23 de enero de 2027','Batallas de Promesas','LaVey LV es el finalista de Andorra. En la primera participación del país, se enfrentará en la final internacional a representantes de Chile, Perú, República Dominicana, Cuba, México, Argentina, España y otros países hispanohablantes.']];
+const FECHAS=[['Sábado 23 de enero de 2027','Batalla de Promesas','LaVey LV es el finalista de Andorra. En la primera participación del país, se enfrentará en la final internacional a representantes de Chile, Perú, República Dominicana, Cuba, México, Argentina, España y otros países hispanohablantes.']];
 // Cuando haya productos: ['foto.jpg','Nombre','35 €','https://enlace-de-compra']  → la tienda aparece sola
 const MERCH=[];
 const REDES=[
