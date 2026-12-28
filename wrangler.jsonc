@@ -8,5 +8,9 @@
   // la base se crea sola en la primera publicación
   "d1_databases": [{ "binding": "ESPERA", "database_name": "lavey-lv-espera" }],
   // como mucho 10 intentos por minuto y visitante
-  "ratelimits": [{ "name": "LIMITE", "namespace_id": "7110", "simple": { "limit": 10, "period": 60 } }]
+  "ratelimits": [{ "name": "LIMITE", "namespace_id": "7110", "simple": { "limit": 10, "period": 60 } }],
+  // versiones de prueba (ramas): sin la base de datos, para no mezclar pruebas con la lista real
+  "previews": {
+    "ratelimits": [{ "name": "LIMITE", "namespace_id": "7111", "simple": { "limit": 10, "period": 60 } }]
+  }
 }
